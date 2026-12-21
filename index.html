@@ -44,11 +44,19 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
   .grid .card{margin:0;padding:20px 22px}
   footer{padding:36px 0 56px;color:var(--muted);font-size:.9rem;text-align:center;border-top:1px solid var(--line);margin-top:24px}
-  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+  .demo{display:grid;grid-template-columns:250px 1fr;gap:30px;align-items:center}
+  .demo:nth-of-type(odd){grid-template-columns:1fr 250px}
+  .demo:nth-of-type(odd) .phone{order:2}
+  .demo h3{font-size:1.35rem;margin-bottom:10px}
+  .demo p,.features p{color:var(--muted);margin:0}
+  .features h3{margin-bottom:6px}
+  .features{margin:6px 0 30px}
+  .phone video,.shots img{display:block;width:100%;height:auto;border-radius:28px;border:7px solid #1b1f2b;background:#fff;box-shadow:var(--shadow)}
+  .phone video{cursor:pointer;aspect-ratio:540/1200}
+  .shots{display:grid;grid-template-columns:repeat(2,minmax(0,240px));justify-content:center;gap:24px}
   .shots figure{margin:0;text-align:center}
-  .shots img{display:block;width:100%;height:auto;border-radius:24px;border:6px solid #1b1f2b;background:#fff;box-shadow:var(--shadow)}
   .shots figcaption{margin-top:10px;font-size:.88rem;color:var(--muted);line-height:1.4}
-  @media(max-width:620px){.shots{grid-template-columns:1fr;max-width:260px;margin-inline:auto}}
+  @media(max-width:620px){.demo,.demo:nth-of-type(odd){grid-template-columns:1fr;gap:18px}.demo .phone,.demo:nth-of-type(odd) .phone{order:0;width:100%;max-width:250px;margin:0 auto}.shots{gap:12px}}
   a{color:var(--accent)}
   [lang-en]{display:none}
   body.en [lang-de]{display:none}body.en [lang-en]{display:revert}
@@ -147,29 +155,60 @@
   </div>
 </section>
 
-<section>
-  <h2 lang-de>Eigenes Projekt</h2><h2 lang-en>Personal project</h2>
+<section id="listpp">
+  <h2 lang-de>Meine App: List++</h2><h2 lang-en>My app: List++</h2>
   <div class="card">
-    <h3>List++</h3>
-    <p lang-de style="margin:6px 0 0">Eine eigene Android-App für Inventar- und Listenverwaltung mit Tags, Verlauf, Agenda, Suche und Material 3. Daten liegen versioniert und lokal auf dem Gerät.</p>
-    <p lang-en style="margin:6px 0 0">My own Android app for inventory and list management with tags, history, agenda, search and Material 3. Data is stored locally on the device with versioned backups.</p>
-    <div class="tags"><span>Kotlin</span><span>Material 3</span><span>MVVM</span><span>Espresso</span></div>
-    <div class="shots">
-      <figure>
-        <img src="app1.jpg" width="540" height="1130" loading="lazy" alt="List++: Tags und ihre Einträge auf einen Blick">
-        <figcaption><span lang-de>Tags und ihre Einträge auf einen Blick</span><span lang-en>Tags and their items at a glance</span></figcaption>
-      </figure>
-      <figure>
-        <img src="app2.jpg" width="540" height="1130" loading="lazy" alt="List++: Details mit Verlauf und nächstem Termin">
-        <figcaption><span lang-de>Details mit Verlauf und nächstem Termin</span><span lang-en>Details with history and next appointment</span></figcaption>
-      </figure>
-      <figure>
-        <img src="app3.jpg" width="540" height="1130" loading="lazy" alt="List++: Agenda aller Termine">
-        <figcaption><span lang-de>Agenda aller Termine</span><span lang-en>Agenda of all appointments</span></figcaption>
-      </figure>
-    </div>
-    <p class="meta" style="margin:12px 0 0;text-align:center"><span lang-de>Screenshots mit Beispieldaten</span><span lang-en>Screenshots with sample data</span></p>
+    <p style="margin:0"><span lang-de>Eine eigene Android-App für Inventar- und Packlisten. Die Daten bleiben lokal auf dem Gerät.</span><span lang-en>My own Android app for inventory and packing lists. The data stays on the device.</span></p>
+    <div class="tags"><span>Kotlin</span><span>Material 3</span><span>MVVM</span><span>Koin</span><span>RxJava</span><span>Espresso</span></div>
   </div>
+  <div class="demo card">
+    <div class="phone"><video src="focus.mp4#t=0.1" width="540" height="1200" muted loop playsinline preload="metadata" aria-label="Halten und filtern"></video></div>
+    <div>
+      <h3><span lang-de>Halten und filtern</span><span lang-en>Hold and filter</span></h3>
+      <p><span lang-de>Ein Tag gedrückt halten hebt seine Verbindungen hervor. Antippen filtert die Liste, weitere Tags schränken die Auswahl ein.</span><span lang-en>Holding a tag highlights its connections. Tapping it filters the list, more tags narrow it down.</span></p>
+    </div>
+  </div>
+  <div class="demo card">
+    <div class="phone"><video src="sort.mp4#t=0.1" width="540" height="1200" muted loop playsinline preload="metadata" aria-label="Sortieren per Drag &amp; Drop"></video></div>
+    <div>
+      <h3><span lang-de>Sortieren per Drag &amp; Drop</span><span lang-en>Reorder with drag and drop</span></h3>
+      <p><span lang-de>Eintrag halten und verschieben. Die anderen Zeilen machen live Platz, die Verbindungslinien wandern mit.</span><span lang-en>Hold an entry and move it. The other rows make room live and the connection lines follow.</span></p>
+    </div>
+  </div>
+  <div class="demo card">
+    <div class="phone"><video src="assign.mp4#t=0.1" width="540" height="1200" muted loop playsinline preload="metadata" aria-label="Auf ein Tag ziehen"></video></div>
+    <div>
+      <h3><span lang-de>Auf ein Tag ziehen</span><span lang-en>Drag onto a tag</span></h3>
+      <p><span lang-de>Einen Eintrag auf ein Tag links ziehen, und er bekommt dieses Tag zusätzlich. Eine Vorschaulinie zeigt das Ziel.</span><span lang-en>Drag an entry onto a tag on the left to add that tag. A preview line shows the target.</span></p>
+    </div>
+  </div>
+  <div class="demo card">
+    <div class="phone"><video src="edge.mp4#t=0.1" width="540" height="1200" muted loop playsinline preload="metadata" aria-label="Scrollen am Rand"></video></div>
+    <div>
+      <h3><span lang-de>Scrollen am Rand</span><span lang-en>Auto-scroll at the edge</span></h3>
+      <p><span lang-de>Beim Ziehen an den unteren oder oberen Rand scrollt die Liste von selbst. So lässt sich ein Eintrag über die ganze Liste bewegen.</span><span lang-en>Dragging to the top or bottom edge scrolls the list, so an entry can travel across the whole list.</span></p>
+    </div>
+  </div>
+  <div class="demo card">
+    <div class="phone"><video src="swipe.mp4#t=0.1" width="540" height="1200" muted loop playsinline preload="metadata" aria-label="Wischen zum Bearbeiten und Löschen"></video></div>
+    <div>
+      <h3><span lang-de>Wischen zum Bearbeiten und Löschen</span><span lang-en>Swipe to rename or delete</span></h3>
+      <p><span lang-de>Nach links wischen zeigt Umbenennen und Löschen. Gelöscht wird erst nach einer Bestätigung.</span><span lang-en>Swipe left to reveal rename and delete. Nothing is deleted without confirmation.</span></p>
+    </div>
+  </div>
+  <div class="grid features">
+    <div class="card"><h3><span lang-de>Tags statt Ordner</span><span lang-en>Tags instead of folders</span></h3><p><span lang-de>Ein Eintrag kann mehrere Tags haben. Linien zeigen die Zuordnung, ein Pfeil am Rand weist auf Einträge außerhalb des Bildschirms.</span><span lang-en>An entry can have several tags. Lines show the links, an arrow at the edge points to entries off screen.</span></p></div>
+    <div class="card"><h3><span lang-de>Suche</span><span lang-en>Search</span></h3><p><span lang-de>Eine Suchleiste für alles.</span><span lang-en>One search bar for everything.</span></p></div>
+    <div class="card"><h3><span lang-de>Details pro Eintrag</span><span lang-en>Entry details</span></h3><p><span lang-de>Kommentare, Fotos mit Zoom und antippbare Telefonnummern.</span><span lang-en>Comments, photos with zoom and tappable phone numbers.</span></p></div>
+    <div class="card"><h3><span lang-de>Termine</span><span lang-en>Appointments</span></h3><p><span lang-de>Termine direkt am Eintrag, auch jährlich wiederkehrend, gesammelt in einer Agenda.</span><span lang-en>Appointments on each entry, optionally yearly, collected in an agenda.</span></p></div>
+    <div class="card"><h3><span lang-de>Backup</span><span lang-en>Backup</span></h3><p><span lang-de>Sicherung und Wiederherstellung als ZIP, auf Wunsch mit Passwort. Jeder Speicherstand bleibt als Version erhalten.</span><span lang-en>Back up and restore as ZIP, optionally password protected. Every save is kept as a version.</span></p></div>
+    <div class="card"><h3><span lang-de>Edge-to-Edge</span><span lang-en>Edge-to-edge</span></h3><p><span lang-de>Die Oberfläche nutzt den ganzen Bildschirm, auch hinter Status- und Navigationsleiste.</span><span lang-en>The UI uses the whole screen, including behind the status and navigation bars.</span></p></div>
+  </div>
+  <div class="shots">
+    <figure><img src="app2.jpg" width="540" height="1130" loading="lazy" alt="List++: Details mit Verlauf und nächstem Termin"><figcaption><span lang-de>Details mit Verlauf und nächstem Termin</span><span lang-en>Details with history and next appointment</span></figcaption></figure>
+    <figure><img src="app3.jpg" width="540" height="1130" loading="lazy" alt="List++: Agenda aller Termine"><figcaption><span lang-de>Agenda aller Termine</span><span lang-en>Agenda of all appointments</span></figcaption></figure>
+  </div>
+  <p class="meta" style="margin:14px 0 0;text-align:center"><span lang-de>Videos und Screenshots mit Beispieldaten</span><span lang-en>Videos and screenshots with sample data</span></p>
 </section>
 
 <section>
@@ -190,6 +229,13 @@
   de.onclick=()=>set('de');en.onclick=()=>set('en');
   let saved;try{saved=localStorage.lang}catch(_){}
   set(saved||((navigator.language||'').startsWith('de')?'de':'en'));
+
+  // play demo videos only while visible; tap to pause
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen=new IntersectionObserver(list=>list.forEach(x=>{const v=x.target;
+    if(x.isIntersecting&&!v.dataset.paused&&!still)v.play().catch(()=>{});else v.pause()}),{threshold:.5});
+  document.querySelectorAll('video').forEach(v=>{seen.observe(v);
+    v.onclick=()=>{if(v.paused){delete v.dataset.paused;v.play()}else{v.dataset.paused=1;v.pause()}}});
 </script>
 </body>
 </html>
