@@ -6,37 +6,49 @@
 <title>Ignat Makarenko – Android Software Engineer</title>
 <meta name="description" content="Ignat Makarenko, Android Software Engineer in Würzburg. Rund 6 Jahre native Android-Entwicklung mit Kotlin im Automotive-Bereich.">
 <style>
-  :root{--bg:#fafaf7;--fg:#1b1d1f;--muted:#5f6670;--card:#fff;--line:#e3e4e0;--accent:#0b6e4f;--accent-fg:#fff}
-  @media (prefers-color-scheme:dark){:root{--bg:#121413;--fg:#ecefed;--muted:#a1a9a4;--card:#1a1d1b;--line:#2b302d;--accent:#4cc9a0;--accent-fg:#06231a}}
+  :root{--bg:#f6f7fb;--fg:#141824;--muted:#5b6478;--card:#ffffff;--line:#e4e7f0;--accent:#5b5bf0;--accent2:#12b8a6;--accent-fg:#fff;--shadow:0 10px 30px -12px rgba(30,35,80,.18)}
+  @media (prefers-color-scheme:dark){:root{--bg:#0b0e17;--fg:#eef0f8;--muted:#9aa3ba;--card:#131827;--line:#232a3d;--accent:#8b8cff;--accent2:#3fd9c5;--accent-fg:#0b0e17;--shadow:0 16px 40px -18px rgba(0,0,0,.7)}}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
-  header{padding:56px 0 36px}
-  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;font-size:15px}
-  .lang button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:3px 10px;font:inherit;cursor:pointer}
-  .lang button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-  h1{font-size:2.5rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
-  .role{font-size:1.2rem;color:var(--accent);font-weight:600;margin:0 0 18px}
-  .lead{font-size:1.1rem;max-width:60ch;margin:0 0 26px}
-  .btns{display:flex;flex-wrap:wrap;gap:10px}
-  .btn{display:inline-block;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;border:1px solid var(--accent);color:var(--accent)}
-  .btn.primary{background:var(--accent);color:var(--accent-fg)}
-  section{padding:30px 0;border-top:1px solid var(--line)}
-  h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 18px}
-  h3{font-size:1.1rem;margin:0}
-  .meta{color:var(--muted);font-size:.92rem;margin:0 0 8px}
-  ul{margin:8px 0 0;padding-left:20px}li{margin:5px 0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;overflow-x:hidden}
+  body::before{content:"";position:absolute;inset:0 0 auto 0;height:640px;z-index:-1;background:radial-gradient(60% 55% at 15% 0%,color-mix(in srgb,var(--accent) 28%,transparent),transparent 70%),radial-gradient(50% 50% at 90% 10%,color-mix(in srgb,var(--accent2) 26%,transparent),transparent 70%)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  header{padding:28px 0 56px;text-align:center}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px;font-size:15px}
+  .top strong{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#5b5bf0,#12b8a6)}
+  .lang{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+  .lang button{background:none;border:0;color:var(--muted);border-radius:999px;padding:3px 12px;font:600 14px system-ui,sans-serif;cursor:pointer}
+  .lang button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+  .who{margin-bottom:20px}
+  .photo{width:176px;height:176px;object-fit:cover;object-position:50% 20%;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+  h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:16px 0 6px;letter-spacing:-.035em;font-weight:800}
+  .role{display:inline-block;font-size:1.2rem;font-weight:700;margin:0;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 auto 30px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .btn{display:inline-block;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--fg);transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .btn.primary{border-color:transparent;color:#fff;background:linear-gradient(135deg,#5b5bf0,#4a7be8)}
+  section{padding:34px 0}
+  h2{font-size:1.6rem;letter-spacing:-.02em;margin:0 0 22px}
+  h2::after{content:"";display:block;width:44px;height:4px;margin-top:6px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  h3{font-size:1.13rem;line-height:1.35;margin:0}
+  .meta{color:var(--muted);font-size:.92rem;margin:4px 0 8px}
+  ul{margin:8px 0 0;padding-left:20px}li{margin:6px 0}li::marker{color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:5px;top:10px;bottom:28px;width:2px;background:linear-gradient(var(--accent),var(--accent2))}
+  .timeline .card{position:relative}
+  .timeline .card::before{content:"";position:absolute;left:-29px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .tags span{font-size:.88rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px}
-  .grid{display:grid;grid-template-columns:150px 1fr;gap:12px 20px}
-  .grid dt{color:var(--muted)}.grid dd{margin:0}
-  @media(max-width:560px){.grid{grid-template-columns:1fr;gap:2px}.grid dd{margin-bottom:10px}h1{font-size:2rem}}
-  footer{padding:30px 0 60px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
-  .who{display:flex;gap:26px;align-items:center;margin-bottom:22px}
-  .photo{width:144px;height:180px;object-fit:cover;border-radius:14px;border:1px solid var(--line);flex:none}
-  .who .role{margin:0}
-  @media(max-width:560px){.who{flex-direction:column;align-items:flex-start;gap:16px}}
+  .tags span{font-size:.88rem;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 9%,var(--card));border-radius:999px;padding:4px 13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .grid .card{margin:0;padding:20px 22px}
+  footer{padding:36px 0 56px;color:var(--muted);font-size:.9rem;text-align:center;border-top:1px solid var(--line);margin-top:24px}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+  .shots figure{margin:0;text-align:center}
+  .shots img{display:block;width:100%;height:auto;border-radius:24px;border:6px solid #1b1f2b;background:#fff;box-shadow:var(--shadow)}
+  .shots figcaption{margin-top:10px;font-size:.88rem;color:var(--muted);line-height:1.4}
+  @media(max-width:620px){.shots{grid-template-columns:1fr;max-width:260px;margin-inline:auto}}
   a{color:var(--accent)}
   [lang-en]{display:none}
   body.en [lang-de]{display:none}body.en [lang-en]{display:revert}
@@ -68,6 +80,7 @@
 
 <section>
   <h2 lang-de>Erfahrung</h2><h2 lang-en>Experience</h2>
+  <div class="timeline">
   <div class="card">
     <h3>Software Engineer (Android/UI)</h3>
     <p class="meta">e.solutions GmbH (Joint Venture CARIAD / Elektrobit), Erlangen · <span lang-de>seit 12/2020</span><span lang-en>since 12/2020</span></p>
@@ -120,26 +133,42 @@
     <p lang-de style="margin:0">Usability-Analyse, Webshop-Relaunch und Entwicklung mit Java/WebObjects.</p>
     <p lang-en style="margin:0">Usability analysis, web shop relaunch and development with Java/WebObjects.</p>
   </div>
+  </div>
 </section>
 
 <section>
   <h2 lang-de>Technologien</h2><h2 lang-en>Skills</h2>
-  <dl class="grid">
-    <dt>Android</dt><dd>Kotlin, Java, Android SDK, XML, Android Studio, Figma</dd>
-    <dt lang-de>Architektur</dt><dt lang-en>Architecture</dt><dd>MVVM, Koin, Dagger, RxJava, LiveData, Jetpack Navigation</dd>
-    <dt lang-de>Tests &amp; Qualität</dt><dt lang-en>Testing &amp; quality</dt><dd>JUnit, Espresso, UIAutomator, MockK, JaCoCo, SonarQube, ktlint, Detekt, Spotless, ASPICE</dd>
-    <dt lang-de>Werkzeuge</dt><dt lang-en>Tooling</dt><dd>Git, Bitbucket, Gradle (Kotlin DSL), Jenkins, Python, PowerShell, Claude, ChatGPT, Tabnine</dd>
-    <dt lang-de>Aktuell im Aufbau</dt><dt lang-en>Currently building up</dt><dd>Jetpack Compose, Kotlin Flow</dd>
-  </dl>
+  <div class="grid">
+    <div class="card"><h3>Android</h3><div class="tags"><span>Kotlin</span><span>Java</span><span>Android SDK</span><span>XML</span><span>Android Studio</span><span>Figma</span></div></div>
+    <div class="card"><h3 lang-de>Architektur</h3><h3 lang-en>Architecture</h3><div class="tags"><span>MVVM</span><span>Koin</span><span>Dagger</span><span>RxJava</span><span>LiveData</span><span>Jetpack Navigation</span></div></div>
+    <div class="card"><h3 lang-de>Tests &amp; Qualität</h3><h3 lang-en>Testing &amp; quality</h3><div class="tags"><span>JUnit</span><span>Espresso</span><span>UIAutomator</span><span>MockK</span><span>JaCoCo</span><span>SonarQube</span><span>ktlint</span><span>Detekt</span><span>Spotless</span><span>ASPICE</span></div></div>
+    <div class="card"><h3 lang-de>Werkzeuge</h3><h3 lang-en>Tooling</h3><div class="tags"><span>Git</span><span>Bitbucket</span><span>Gradle (Kotlin DSL)</span><span>Jenkins</span><span>Python</span><span>PowerShell</span><span>Claude</span><span>ChatGPT</span><span>Tabnine</span></div></div>
+    <div class="card"><h3 lang-de>Aktuell im Aufbau</h3><h3 lang-en>Currently building up</h3><div class="tags"><span>Jetpack Compose</span><span>Kotlin Flow</span></div></div>
+  </div>
 </section>
 
 <section>
   <h2 lang-de>Eigenes Projekt</h2><h2 lang-en>Personal project</h2>
   <div class="card">
     <h3>List++</h3>
-    <p lang-de style="margin:6px 0 0">Eine eigene Android-App für Inventar- und Listenverwaltung mit Tags, Verlauf, Agenda, Suche, Material 3 und Dark Mode. Daten liegen versioniert und lokal auf dem Gerät.</p>
-    <p lang-en style="margin:6px 0 0">My own Android app for inventory and list management with tags, history, agenda, search, Material 3 and dark mode. Data is stored locally on the device with versioned backups.</p>
+    <p lang-de style="margin:6px 0 0">Eine eigene Android-App für Inventar- und Listenverwaltung mit Tags, Verlauf, Agenda, Suche und Material 3. Daten liegen versioniert und lokal auf dem Gerät.</p>
+    <p lang-en style="margin:6px 0 0">My own Android app for inventory and list management with tags, history, agenda, search and Material 3. Data is stored locally on the device with versioned backups.</p>
     <div class="tags"><span>Kotlin</span><span>Material 3</span><span>MVVM</span><span>Espresso</span></div>
+    <div class="shots">
+      <figure>
+        <img src="app1.jpg" width="540" height="1130" loading="lazy" alt="List++: Tags und ihre Einträge auf einen Blick">
+        <figcaption><span lang-de>Tags und ihre Einträge auf einen Blick</span><span lang-en>Tags and their items at a glance</span></figcaption>
+      </figure>
+      <figure>
+        <img src="app2.jpg" width="540" height="1130" loading="lazy" alt="List++: Details mit Verlauf und nächstem Termin">
+        <figcaption><span lang-de>Details mit Verlauf und nächstem Termin</span><span lang-en>Details with history and next appointment</span></figcaption>
+      </figure>
+      <figure>
+        <img src="app3.jpg" width="540" height="1130" loading="lazy" alt="List++: Agenda aller Termine">
+        <figcaption><span lang-de>Agenda aller Termine</span><span lang-en>Agenda of all appointments</span></figcaption>
+      </figure>
+    </div>
+    <p class="meta" style="margin:12px 0 0;text-align:center"><span lang-de>Screenshots mit Beispieldaten</span><span lang-en>Screenshots with sample data</span></p>
   </div>
 </section>
 
