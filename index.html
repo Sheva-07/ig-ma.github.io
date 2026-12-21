@@ -33,6 +33,10 @@
   .grid dt{color:var(--muted)}.grid dd{margin:0}
   @media(max-width:560px){.grid{grid-template-columns:1fr;gap:2px}.grid dd{margin-bottom:10px}h1{font-size:2rem}}
   footer{padding:30px 0 60px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+  .who{display:flex;gap:26px;align-items:center;margin-bottom:22px}
+  .photo{width:144px;height:180px;object-fit:cover;border-radius:14px;border:1px solid var(--line);flex:none}
+  .who .role{margin:0}
+  @media(max-width:560px){.who{flex-direction:column;align-items:flex-start;gap:16px}}
   a{color:var(--accent)}
   [lang-en]{display:none}
   body.en [lang-de]{display:none}body.en [lang-en]{display:revert}
@@ -45,8 +49,13 @@
     <span><strong>ig-ma.com</strong></span>
     <span class="lang"><button id="de" aria-pressed="true">DE</button> <button id="en" aria-pressed="false">EN</button></span>
   </div>
-  <h1>Ignat Makarenko</h1>
-  <p class="role">Software Engineer · Native Android</p>
+  <div class="who">
+    <img class="photo" src="foto.jpg" width="144" height="180" alt="Ignat Makarenko">
+    <div>
+    <h1>Ignat Makarenko</h1>
+    <p class="role">Software Engineer · Native Android</p>
+    </div>
+  </div>
   <p class="lead" lang-de>Rund sechs Jahre native Android-Entwicklung mit Kotlin im Automotive-Bereich. Ich setze Anforderungen und Designs direkt mit dem Kunden und den UX-Teams in saubere, getestete Apps um und betreue Entwicklerteams im Ausland.</p>
   <p class="lead" lang-en>Around six years of native Android development with Kotlin in the automotive industry. I turn requirements and designs into clean, well-tested apps, working directly with customers and UX teams, and I mentor developer teams abroad.</p>
   <div class="btns">
