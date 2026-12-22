@@ -1,241 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ignat Makarenko – Android Software Engineer</title>
-<meta name="description" content="Ignat Makarenko, Android Software Engineer in Würzburg. Rund 6 Jahre native Android-Entwicklung mit Kotlin im Automotive-Bereich.">
-<style>
-  :root{--bg:#f6f7fb;--fg:#141824;--muted:#5b6478;--card:#ffffff;--line:#e4e7f0;--accent:#5b5bf0;--accent2:#12b8a6;--accent-fg:#fff;--shadow:0 10px 30px -12px rgba(30,35,80,.18)}
-  @media (prefers-color-scheme:dark){:root{--bg:#0b0e17;--fg:#eef0f8;--muted:#9aa3ba;--card:#131827;--line:#232a3d;--accent:#8b8cff;--accent2:#3fd9c5;--accent-fg:#0b0e17;--shadow:0 16px 40px -18px rgba(0,0,0,.7)}}
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;overflow-x:hidden}
-  body::before{content:"";position:absolute;inset:0 0 auto 0;height:640px;z-index:-1;background:radial-gradient(60% 55% at 15% 0%,color-mix(in srgb,var(--accent) 28%,transparent),transparent 70%),radial-gradient(50% 50% at 90% 10%,color-mix(in srgb,var(--accent2) 26%,transparent),transparent 70%)}
-  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
-  header{padding:28px 0 56px;text-align:center}
-  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px;font-size:15px}
-  .top strong{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#5b5bf0,#12b8a6)}
-  .lang{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
-  .lang button{background:none;border:0;color:var(--muted);border-radius:999px;padding:3px 12px;font:600 14px system-ui,sans-serif;cursor:pointer}
-  .lang button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
-  .who{margin-bottom:20px}
-  .photo{width:176px;height:176px;object-fit:cover;object-position:50% 20%;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
-  h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.1;margin:16px 0 6px;letter-spacing:-.035em;font-weight:800}
-  .role{display:inline-block;font-size:1.2rem;font-weight:700;margin:0;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 auto 30px}
-  .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  .btn{display:inline-block;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--fg);transition:transform .15s,box-shadow .15s}
-  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-  .btn.primary{border-color:transparent;color:#fff;background:linear-gradient(135deg,#5b5bf0,#4a7be8)}
-  section{padding:34px 0}
-  h2{font-size:1.6rem;letter-spacing:-.02em;margin:0 0 22px}
-  h2::after{content:"";display:block;width:44px;height:4px;margin-top:6px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-  h3{font-size:1.13rem;line-height:1.35;margin:0}
-  .meta{color:var(--muted);font-size:.92rem;margin:4px 0 8px}
-  ul{margin:8px 0 0;padding-left:20px}li{margin:6px 0}li::marker{color:var(--accent)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow)}
-  .timeline{position:relative;padding-left:28px}
-  .timeline::before{content:"";position:absolute;left:5px;top:10px;bottom:28px;width:2px;background:linear-gradient(var(--accent),var(--accent2))}
-  .timeline .card{position:relative}
-  .timeline .card::before{content:"";position:absolute;left:-29px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .tags span{font-size:.88rem;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 9%,var(--card));border-radius:999px;padding:4px 13px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-  .grid .card{margin:0;padding:20px 22px}
-  footer{padding:36px 0 56px;color:var(--muted);font-size:.9rem;text-align:center;border-top:1px solid var(--line);margin-top:24px}
-  .demo{display:grid;grid-template-columns:250px 1fr;gap:30px;align-items:center}
-  .demo:nth-of-type(odd){grid-template-columns:1fr 250px}
-  .demo:nth-of-type(odd) .phone{order:2}
-  .demo h3{font-size:1.35rem;margin-bottom:10px}
-  .demo p,.features p{color:var(--muted);margin:0}
-  .features h3{margin-bottom:6px}
-  .features{margin:6px 0 30px}
-  .phone video,.shots img{display:block;width:100%;height:auto;border-radius:28px;border:7px solid #1b1f2b;background:#fff;box-shadow:var(--shadow)}
-  .phone video{cursor:pointer;aspect-ratio:540/1200}
-  .shots{display:grid;grid-template-columns:repeat(2,minmax(0,240px));justify-content:center;gap:24px}
-  .shots figure{margin:0;text-align:center}
-  .shots figcaption{margin-top:10px;font-size:.88rem;color:var(--muted);line-height:1.4}
-  @media(max-width:620px){.demo,.demo:nth-of-type(odd){grid-template-columns:1fr;gap:18px}.demo .phone,.demo:nth-of-type(odd) .phone{order:0;width:100%;max-width:250px;margin:0 auto}.shots{gap:12px}}
-  a{color:var(--accent)}
-  [lang-en]{display:none}
-  body.en [lang-de]{display:none}body.en [lang-en]{display:revert}
-</style>
+<title>Ignat Makarenko · Android Software Engineer · Würzburg</title>
+<meta name="description" content="Android-Entwickler aus Würzburg mit sechs Jahren Erfahrung im Fahrzeug-Infotainment. Kotlin, UI-Tests und mein Compose-Projekt List++ in fünf kurzen Demos.">
+<link rel="canonical" href="https://ig-ma.com/">
+<meta property="og:title" content="Ignat Makarenko · Android Software Engineer">
+<meta property="og:image" content="https://ig-ma.com/foto.jpg">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="top">
-    <span><strong>IM</strong></span>
-    <span class="lang"><button id="de" aria-pressed="true">DE</button> <button id="en" aria-pressed="false">EN</button></span>
-  </div>
-  <div class="who">
-    <img class="photo" src="foto.jpg" width="144" height="180" alt="Ignat Makarenko">
-    <div>
-    <h1>Ignat Makarenko</h1>
-    <p class="role">Software Engineer · Native Android</p>
-    </div>
-  </div>
-  <p class="lead" lang-de>Rund sechs Jahre native Android-Entwicklung mit Kotlin für Fahrzeug-Infotainment. Ich setze Anforderungen und Designs in getestete Apps um, die in Fahrzeugen ausgeliefert werden, stimme mich direkt mit UX-Teams und Auftraggeber ab und habe Entwickler in Indien eingearbeitet.</p>
-  <p class="lead" lang-en>Around six years of native Android development with Kotlin for in-car infotainment. I turn requirements and designs into well-tested apps that ship in vehicles, work directly with UX teams and the customer, and have onboarded developers in India.</p>
-  <div class="btns">
-    <a class="btn primary" href="https://www.linkedin.com/in/ignat-makarenko-164a931b7/" lang-de>LinkedIn</a>
-    <a class="btn primary" href="https://www.linkedin.com/in/ignat-makarenko-164a931b7/" lang-en>LinkedIn</a>
-    <a class="btn" href="mailto:i.mak@gmx.net" lang-de>Kontakt per E-Mail</a>
-    <a class="btn" href="mailto:i.mak@gmx.net" lang-en>Contact by email</a>
-  </div>
-</header>
-
-<section>
-  <h2 lang-de>Erfahrung</h2><h2 lang-en>Experience</h2>
-  <div class="timeline">
-  <div class="card">
-    <h3>Software Engineer (Android/UI)</h3>
-    <p class="meta">e.solutions GmbH (Joint Venture CARIAD / Elektrobit), Erlangen · <span lang-de>seit 12/2020</span><span lang-en>since 12/2020</span></p>
-    <ul lang-de>
-      <li>Eigenständige Entwicklung nativer Android-Features mit Kotlin und Java, Abstimmung der Anforderungen mit UX-Teams, Umsetzung von Figma-Designs.</li>
-      <li>UI- und Domain-Schichten mit MVVM, Koin, RxJava und LiveData in modularen, wartbaren Strukturen.</li>
-      <li>Unit-, Integrations-, UI- und End-to-End-Tests, Code Reviews und Fehlerdiagnose im ASPICE-Umfeld.</li>
-      <li>Zwei Einsätze in Indien (2026): Einarbeitung und fachliche Bewertung von rund fünf Entwicklern, danach laufende Betreuung in englischsprachigen Calls.</li>
-    </ul>
-    <ul lang-en>
-      <li>Independent development of native Android features in Kotlin and Java; aligning requirements with UX teams and implementing Figma designs.</li>
-      <li>UI and domain layers with MVVM, Koin, RxJava and LiveData in modular, maintainable structures.</li>
-      <li>Unit, integration, UI and end-to-end tests, code reviews and debugging in an ASPICE environment.</li>
-      <li>Two assignments in India (2026): onboarding and technical assessment of about five developers, followed by ongoing mentoring in daily English calls.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3 lang-de>Projekt Alexa · Sprachassistent im Fahrzeug</h3><h3 lang-en>Project Alexa · in-car voice assistant</h3>
-    <p class="meta"><span lang-de>Seit 12/2020 · Premium-Fahrzeughersteller</span><span lang-en>Since 12/2020 · premium car maker</span></p>
-    <ul lang-de>
-      <li>Anmelde-, Berechtigungs- und Telefon-Flows gebaut und für Android 12 umgebaut.</li>
-      <li>UI-Tests und Messung der Testabdeckung in der CI aufgebaut.</li>
-      <li>UI-Redesign, SDK-Migrationen und Lokalisierung mit automatischer Prüfung der Textlängen.</li>
-      <li>Funktionen für Fahrsicherheit und Ablenkungsschutz umgesetzt.</li>
-    </ul>
-    <ul lang-en>
-      <li>Built the sign-in, permission and phone flows and reworked them for Android 12.</li>
-      <li>Set up UI tests and test coverage measurement in CI.</li>
-      <li>UI redesign, SDK migrations and localisation with automated text-length checks.</li>
-      <li>Implemented driver-safety and distraction-prevention features.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3 lang-de>MobileDeviceKey · Smartphone als Fahrzeugschlüssel</h3><h3 lang-en>MobileDeviceKey · smartphone as a car key</h3>
-    <p class="meta"><span lang-de>Seit 09/2025 · eine Codebasis für mehrere Marken eines großen Automobilkonzerns</span><span lang-en>Since 09/2025 · one code base for several brands of a major car group</span></p>
-    <ul lang-de>
-      <li>Releases eigenverantwortlich über die CI-Pipeline ausgeliefert.</li>
-      <li>Tag-/Nachtmodus für einen Premium-Hersteller von der Anforderung bis ins Fahrzeug umgesetzt.</li>
-      <li>Automatisierte Screenshot-Prüfung über Marken und Displayvarianten entwickelt.</li>
-    </ul>
-    <ul lang-en>
-      <li>Delivered releases through the CI pipeline on my own responsibility.</li>
-      <li>Took day/night mode for a premium car maker from requirement to production.</li>
-      <li>Developed automated screenshot checks across brands and display variants.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3 lang-de>Werkstudent Softwareentwicklung</h3><h3 lang-en>Working Student, Software Development</h3>
-    <p class="meta">W&amp;W Cycles AG, Würzburg · 03/2018 – 11/2020</p>
-    <p lang-de style="margin:0">Usability-Analyse, Webshop-Relaunch und Entwicklung mit Java/WebObjects.</p>
-    <p lang-en style="margin:0">Usability analysis, web shop relaunch and development with Java/WebObjects.</p>
-  </div>
-  </div>
-</section>
-
-<section>
-  <h2 lang-de>Technologien</h2><h2 lang-en>Skills</h2>
-  <div class="grid">
-    <div class="card"><h3>Android</h3><div class="tags"><span>Kotlin</span><span>Java</span><span>Android SDK</span><span>XML</span><span>Android Studio</span><span>Figma</span></div></div>
-    <div class="card"><h3 lang-de>Architektur</h3><h3 lang-en>Architecture</h3><div class="tags"><span>MVVM</span><span>Koin</span><span>Dagger</span><span>RxJava</span><span>LiveData</span><span>Jetpack Navigation</span></div></div>
-    <div class="card"><h3 lang-de>Tests &amp; Qualität</h3><h3 lang-en>Testing &amp; quality</h3><div class="tags"><span>JUnit</span><span>Espresso</span><span>UIAutomator</span><span>MockK</span><span>JaCoCo</span><span>SonarQube</span><span>ktlint</span><span>Detekt</span><span>Spotless</span><span>ASPICE</span></div></div>
-    <div class="card"><h3 lang-de>Werkzeuge</h3><h3 lang-en>Tooling</h3><div class="tags"><span>Git</span><span>Bitbucket</span><span>Gradle (Kotlin DSL)</span><span>Jenkins</span><span>Python</span><span>PowerShell</span><span>Claude</span><span>ChatGPT</span><span>Tabnine</span></div></div>
-    <div class="card"><h3 lang-de>Aktuell im Aufbau</h3><h3 lang-en>Currently building up</h3><div class="tags"><span>Jetpack Compose</span><span>Kotlin Flow</span></div></div>
-  </div>
-</section>
-
-<section id="listpp">
-  <h2 lang-de>Meine App: List++</h2><h2 lang-en>My app: List++</h2>
-  <div class="card">
-    <p style="margin:0"><span lang-de>Eine eigene Android-App für Inventar- und Packlisten. Die Daten bleiben lokal auf dem Gerät.</span><span lang-en>My own Android app for inventory and packing lists. The data stays on the device.</span></p>
-    <div class="tags"><span>Kotlin</span><span>Material 3</span><span>MVVM</span><span>Koin</span><span>RxJava</span><span>Espresso</span><span>Edge-to-Edge</span></div>
-  </div>
-  <div class="demo card">
-    <div class="phone"><video src="focus.mp4#t=0.1" width="540" height="1200" muted loop playsinline preload="metadata" aria-label="Halten und filtern"></video></div>
-    <div>
-      <h3><span lang-de>Halten und filtern</span><span lang-en>Hold and filter</span></h3>
-      <p><span lang-de>Ein Tag gedrückt halten hebt seine Verbindungen hervor. Antippen filtert die Liste, weitere Tags schränken die Auswahl ein.</span><span lang-en>Holding a tag highlights its connections. Tapping it filters the list, more tags narrow it down.</span></p>
-    </div>
-  </div>
-  <div class="demo card">
-    <div class="phone"><video src="sort.mp4#t=0.1" width="540" height="1200" muted loop playsinline preload="metadata" aria-label="Sortieren per Drag &amp; Drop"></video></div>
-    <div>
-      <h3><span lang-de>Sortieren per Drag &amp; Drop</span><span lang-en>Reorder with drag and drop</span></h3>
-      <p><span lang-de>Eintrag halten und verschieben. Die anderen Zeilen machen live Platz, die Verbindungslinien wandern mit.</span><span lang-en>Hold an entry and move it. The other rows make room live and the connection lines follow.</span></p>
-    </div>
-  </div>
-  <div class="demo card">
-    <div class="phone"><video src="assign.mp4#t=0.1" width="540" height="1200" muted loop playsinline preload="metadata" aria-label="Auf ein Tag ziehen"></video></div>
-    <div>
-      <h3><span lang-de>Auf ein Tag ziehen</span><span lang-en>Drag onto a tag</span></h3>
-      <p><span lang-de>Einen Eintrag auf ein Tag links ziehen, und er bekommt dieses Tag zusätzlich. Eine Vorschaulinie zeigt das Ziel.</span><span lang-en>Drag an entry onto a tag on the left to add that tag. A preview line shows the target.</span></p>
-    </div>
-  </div>
-  <div class="demo card">
-    <div class="phone"><video src="edge.mp4#t=0.1" width="540" height="1200" muted loop playsinline preload="metadata" aria-label="Scrollen am Rand"></video></div>
-    <div>
-      <h3><span lang-de>Scrollen am Rand</span><span lang-en>Auto-scroll at the edge</span></h3>
-      <p><span lang-de>Beim Ziehen an den unteren oder oberen Rand scrollt die Liste von selbst. So lässt sich ein Eintrag über die ganze Liste bewegen.</span><span lang-en>Dragging to the top or bottom edge scrolls the list, so an entry can travel across the whole list.</span></p>
-    </div>
-  </div>
-  <div class="demo card">
-    <div class="phone"><video src="swipe.mp4#t=0.1" width="540" height="1200" muted loop playsinline preload="metadata" aria-label="Wischen zum Bearbeiten und Löschen"></video></div>
-    <div>
-      <h3><span lang-de>Wischen zum Bearbeiten und Löschen</span><span lang-en>Swipe to rename or delete</span></h3>
-      <p><span lang-de>Nach links wischen zeigt Umbenennen und Löschen. Gelöscht wird erst nach einer Bestätigung.</span><span lang-en>Swipe left to reveal rename and delete. Nothing is deleted without confirmation.</span></p>
-    </div>
-  </div>
-  <div class="grid features">
-    <div class="card"><h3><span lang-de>Tags statt Ordner</span><span lang-en>Tags instead of folders</span></h3><p><span lang-de>Ein Eintrag kann mehrere Tags haben. Linien zeigen die Zuordnung, ein Pfeil am Rand weist auf Einträge außerhalb des Bildschirms.</span><span lang-en>An entry can have several tags. Lines show the links, an arrow at the edge points to entries off screen.</span></p></div>
-    <div class="card"><h3><span lang-de>Suche</span><span lang-en>Search</span></h3><p><span lang-de>Eine Suchleiste für alles.</span><span lang-en>One search bar for everything.</span></p></div>
-    <div class="card"><h3><span lang-de>Details pro Eintrag</span><span lang-en>Entry details</span></h3><p><span lang-de>Kommentare, Fotos mit Zoom und antippbare Telefonnummern.</span><span lang-en>Comments, photos with zoom and tappable phone numbers.</span></p></div>
-    <div class="card"><h3><span lang-de>Termine</span><span lang-en>Appointments</span></h3><p><span lang-de>Termine direkt am Eintrag, auch jährlich wiederkehrend, gesammelt in einer Agenda.</span><span lang-en>Appointments on each entry, optionally yearly, collected in an agenda.</span></p></div>
-    <div class="card"><h3><span lang-de>Backup</span><span lang-en>Backup</span></h3><p><span lang-de>Sicherung und Wiederherstellung als ZIP, auf Wunsch mit Passwort. Jeder Speicherstand bleibt als Version erhalten.</span><span lang-en>Back up and restore as ZIP, optionally password protected. Every save is kept as a version.</span></p></div>
-    <div class="card"><h3><span lang-de>Edge-to-Edge</span><span lang-en>Edge-to-edge</span></h3><p><span lang-de>Android Edge-to-Edge: Die App zeichnet hinter Status- und Navigationsleiste. Window Insets halten Inhalte und Eingaben frei, auch bei offener Tastatur und Display-Ausschnitten.</span><span lang-en>Android edge-to-edge: the app draws behind the status and navigation bars. Window insets keep content and input clear, including the keyboard and display cutouts.</span></p></div>
-  </div>
-  <div class="shots">
-    <figure><img src="app2.jpg" width="540" height="1130" loading="lazy" alt="List++: Details mit Verlauf und nächstem Termin"><figcaption><span lang-de>Details mit Verlauf und nächstem Termin</span><span lang-en>Details with history and next appointment</span></figcaption></figure>
-    <figure><img src="app3.jpg" width="540" height="1130" loading="lazy" alt="List++: Agenda aller Termine"><figcaption><span lang-de>Agenda aller Termine</span><span lang-en>Agenda of all appointments</span></figcaption></figure>
-  </div>
-  <p class="meta" style="margin:14px 0 0;text-align:center"><span lang-de>Videos und Screenshots mit Beispieldaten</span><span lang-en>Videos and screenshots with sample data</span></p>
-</section>
-
-<section>
-  <h2 lang-de>Über mich</h2><h2 lang-en>About</h2>
-  <p lang-de style="margin:0">Studium Mensch-Computer-Systeme an der Universität Würzburg (Schwerpunkt Human-Computer Interaction, Usability, Softwaretechnik). Sprachen: Deutsch und Englisch sehr gut (Englisch täglich im Beruf), Ukrainisch und Russisch als Muttersprachen. Ich sitze in Würzburg und suche eine neue Aufgabe als Android-Entwickler.</p>
-  <p lang-en style="margin:0">Studied Human-Computer Systems at the University of Würzburg (focus on human-computer interaction, usability and software engineering). Languages: German and English fluent (English daily at work), Ukrainian and Russian native. Based in Würzburg, looking for my next role as an Android developer.</p>
-</section>
-
-<footer>
-  © Ignat Makarenko · <span lang-de>Würzburg</span><span lang-en>Würzburg, Germany</span> ·
-  <a href="impressum.html" lang-de>Impressum</a><a href="impressum.html" lang-en>Legal notice</a>
-</footer>
+<header><a class="logo" href="#profil" aria-label="Ignat Makarenko">IM<span>.</span></a>
+<nav><a href="#listpp">List++</a><a href="#erfahrung"><span lang="de">Erfahrung</span><span lang="en">Experience</span></a><a href="#kontakt"><span lang="de">Kontakt</span><span lang="en">Contact</span></a></nav>
+<div class="langs"><button lang="de" aria-pressed="true" aria-label="Deutsch">DE</button><button lang="en" aria-pressed="false" aria-label="English">EN</button></div></header>
+<main>
+<section class="hero" id="profil">
+<div class="intro">
+<div class="status"><span lang="de">Offen für Android-Positionen</span><span lang="en">Open to Android roles</span> <b>·</b> Würzburg</div>
+<h1>Ignat Makarenko</h1>
+<div class="role">Android Software Engineer</div>
+<p><span lang="de">Seit sechs Jahren entwickle ich mit Kotlin Apps fürs Auto. Bei e.solutions begleite ich Funktionen vom ersten Entwurf mit dem UX-Team bis zum Release im Fahrzeug.</span><span lang="en">For six years I’ve been building in-car Android apps with Kotlin. At e.solutions, I take features from early sketches with the UX team through to release in the vehicle.</span></p>
+<div class="actions"><a class="primary" href="mailto:i.mak@gmx.net"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg> <span lang="de">E-Mail schreiben</span><span lang="en">Email me</span></a><a href="https://www.linkedin.com/in/ignat-makarenko-164a931b7/">LinkedIn <span aria-hidden="true">↗</span></a></div>
 </div>
-<script>
-  const b=document.body,de=document.getElementById('de'),en=document.getElementById('en');
-  function set(l){const e=l==='en';b.classList.toggle('en',e);document.documentElement.lang=l;
-    de.setAttribute('aria-pressed',!e);en.setAttribute('aria-pressed',e);try{localStorage.lang=l}catch(_){}}
-  de.onclick=()=>set('de');en.onclick=()=>set('en');
-  let saved;try{saved=localStorage.lang}catch(_){}
-  set(saved||((navigator.language||'').startsWith('de')?'de':'en'));
+<div class="portrait"><img src="foto.jpg" alt="Ignat Makarenko" width="480" height="600"></div>
+</section>
+<section id="listpp">
+<div class="showcase">
+<div class="copy">
+<div class="label"><span lang="de">Eigenes Android-Projekt</span><span lang="en">Personal Android project</span></div>
+<h2>List<span>++</span></h2>
+<p class="pitch"><span lang="de">Eine Regenjacke, zwei Packlisten. In List++ verknüpfe ich die Jacke mit „Camping“ und „Wandern“. Die Linien zeigen auf einen Blick, was zusammengehört.</span><span lang="en">One rain jacket, two packing lists. In List++ I tag the jacket for both camping and hiking. Lines show at a glance which items belong together.</span></p>
+<div class="stack">Kotlin · Jetpack Compose · Coroutines · Flow</div>
+<div class="controls">
+<div class="label"><span lang="de">App in Aktion</span><span lang="en">App in action</span></div>
+<div class="choices"><button data-clip="focus" aria-pressed="true"><span lang="de">Filtern</span><span lang="en">Filter</span></button>
+<button data-clip="assign" aria-pressed="false"><span lang="de">Zuordnen</span><span lang="en">Tag</span></button>
+<button data-clip="sort" aria-pressed="false"><span lang="de">Sortieren</span><span lang="en">Reorder</span></button>
+<button data-clip="edge" aria-pressed="false"><span lang="de">Scrollen</span><span lang="en">Scroll</span></button>
+<button data-clip="swipe" aria-pressed="false"><span lang="de">Bearbeiten</span><span lang="en">Edit</span></button></div>
+<div aria-live="polite"><p id="focus" ><span lang="de">Welche Dinge brauche ich zum Campen? Ein langer Druck auf „Camping“ hebt die Verbindungen hervor. Ein Tipp zeigt nur die passenden Einträge.</span><span lang="en">What do I need for camping? Hold the camping tag to highlight its connections. Tap to see only the matching items.</span></p>
+<p id="assign" hidden><span lang="de">Die Regenjacke gehört auch zur Wanderausrüstung. Ich ziehe sie auf „Wandern“. Die Vorschau zeigt schon vor dem Loslassen, wo sie landet.</span><span lang="en">The rain jacket doubles as hiking gear. I drag it onto the hiking tag. A preview line shows the target before I let go.</span></p>
+<p id="sort" hidden><span lang="de">Ich ziehe einen Tag an eine neue Position. Die übrigen Zeilen machen Platz und die Linien folgen der Bewegung.</span><span lang="en">As I drag a tag into position, the other rows move out of the way and the connecting lines follow.</span></p>
+<p id="edge" hidden><span lang="de">Das Ziel liegt außerhalb des Bildschirms. Halte ich den Schlafsack am Rand, scrollt die Liste beim Ziehen weiter.</span><span lang="en">The destination is off screen. Holding the sleeping bag near the edge scrolls the list while I drag.</span></p>
+<p id="swipe" hidden><span lang="de">Ein Wisch nach links legt die Aktionen zum Umbenennen und Löschen frei. Vor dem Löschen fragt die App nach.</span><span lang="en">Swipe left to rename or delete an item. The app asks for confirmation before deleting it.</span></p></div>
+</div></div>
+<div class="stage">
+<svg viewBox="0 0 480 540" aria-hidden="true" fill="none" stroke-width="2"><g stroke="#7870ff"><path d="M25 150 C130 150 90 400 240 270 S360 80 455 80"/><circle fill="#7870ff" cx="25" cy="150" r="4"/><circle fill="#7870ff" cx="455" cy="80" r="4"/></g><g stroke="#2397ea"><path d="M25 230 C130 230 90 310 240 270 S360 200 455 200"/><circle fill="#2397ea" cx="25" cy="230" r="4"/><circle fill="#2397ea" cx="455" cy="200" r="4"/></g><g stroke="#00b9a2"><path d="M25 310 C130 310 90 220 240 270 S360 320 455 320"/><circle fill="#00b9a2" cx="25" cy="310" r="4"/><circle fill="#00b9a2" cx="455" cy="320" r="4"/></g><g stroke="#ff9156"><path d="M25 390 C130 390 90 130 240 270 S360 440 455 440"/><circle fill="#ff9156" cx="25" cy="390" r="4"/><circle fill="#ff9156" cx="455" cy="440" r="4"/></g></svg>
+<video src="focus.mp4" poster="app1.jpg" width="540" height="1200" muted playsinline loop controls preload="metadata" aria-label="List++"></video>
+<small><span lang="de">Aufnahme mit Beispieldaten</span><span lang="en">Recorded with sample data</span></small>
+</div>
+</div>
+<details><summary><span lang="de">Technik und Screenshots von List++</span><span lang="en">List++ engineering and screenshots</span></summary>
+<div class="engineering">
+<article><h3><span lang="de">Gesten in Compose</span><span lang="en">Gestures in Compose</span></h3><p><span lang="de">Für die Verbindungslinien und das Ziehen zwischen den Spalten habe ich eigene Compose-Komponenten entwickelt. Ein StateFlow liefert der Oberfläche nach jeder Aktion den aktuellen Stand.</span><span lang="en">I implemented the connecting lines and cross-column dragging in Compose. A StateFlow supplies the UI with the latest state after each action.</span></p></article>
+<article><h3><span lang="de">Lokales Speichern</span><span lang="en">Local storage</span></h3><p><span lang="de">Eine Coroutine verarbeitet Schreibvorgänge der Reihe nach, auch wenn der Nutzer den Bildschirm verlässt. Bei einem Fehler bietet die App einen neuen Versuch an.</span><span lang="en">A coroutine processes writes in order, even after the user leaves the screen. If a write fails, the app offers a retry.</span></p></article>
+<article><h3><span lang="de">Suche und Tests</span><span lang="en">Search and testing</span></h3><p><span lang="de">Flow kombiniert die Eingabe mit dem Suchindex. Nur Änderungen an den Daten lösen einen Neuaufbau des Index aus. Für Tests nutze ich JUnit, Turbine und Compose UI Tests.</span><span lang="en">Flow combines the query with a search index that only rebuilds when data changes. I use JUnit, Turbine and Compose UI tests.</span></p></article>
+</div>
+<div class="screens"><figure><img loading="lazy" src="filter.png" width="1080" height="2400" alt=""><figcaption><span lang="de">Nach Urlaub gefiltert</span><span lang="en">Filtered by holiday</span></figcaption></figure><figure><img loading="lazy" src="item.png" width="1080" height="2400" alt=""><figcaption><span lang="de">Eintrag mit Termin</span><span lang="en">Item with reminder</span></figcaption></figure><figure><img loading="lazy" src="agenda.png" width="1080" height="2400" alt=""><figcaption><span lang="de">Terminübersicht</span><span lang="en">Upcoming appointments</span></figcaption></figure></div>
+</details>
+</section>
 
-  // play demo videos only while visible; tap to pause
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const seen=new IntersectionObserver(list=>list.forEach(x=>{const v=x.target;
-    if(x.isIntersecting&&!v.dataset.paused&&!still)v.play().catch(()=>{});else v.pause()}),{threshold:.5});
-  document.querySelectorAll('video').forEach(v=>{seen.observe(v);
-    v.onclick=()=>{if(v.paused){delete v.dataset.paused;v.play()}else{v.dataset.paused=1;v.pause()}}});
-</script>
-</body>
-</html>
+<section class="experience" id="erfahrung">
+<h2><span lang="de">Berufserfahrung</span><span lang="en">Experience</span></h2>
+<div class="job"><div><div class="label"><span lang="de">Seit Dezember 2020</span><span lang="en">Since December 2020</span></div>
+<h3>e.solutions GmbH</h3>Erlangen · CARIAD &amp; Elektrobit</div>
+<div><h3>Software Engineer · Android UI</h3>
+<p><span lang="de">Ich kläre Anforderungen direkt mit dem Kunden, setze Figma-Entwürfe in Kotlin und Java um und prüfe das Ergebnis mit automatisierten Tests.</span><span lang="en">I work directly with the customer to define requirements, implement Figma designs in Kotlin and Java, and verify the results with automated tests.</span></p>
+<article><h3>MobileDeviceKey</h3><p><span lang="de">Für die App zur Verwaltung digitaler Fahrzeugschlüssel habe ich im ersten Halbjahr 2026 acht Releases eigenverantwortlich ausgeliefert. Ich habe den Tag- und Nachtmodus umgesetzt und eine automatische Screenshot-Prüfung für verschiedene Marken und Displays entwickelt und getestet.</span><span lang="en">In the first half of 2026, I delivered eight releases through the CI pipeline. For the digital car key app, I implemented day and night modes and built and tested automated screenshot checks across brands and displays.</span></p></article>
+<article><h3><span lang="de">Alexa im Fahrzeug</span><span lang="en">Alexa in the car</span></h3><p><span lang="de">Für Android 12 habe ich die Abläufe für Anmeldung, Berechtigungen und Telefonie überarbeitet. Außerdem habe ich UI-Tests und die Messung der Testabdeckung in die CI-Pipeline integriert.</span><span lang="en">I reworked sign-in, permissions and calling for Android 12. I also integrated UI tests and coverage reporting into the CI pipeline.</span></p></article>
+<article><h3>Mentoring</h3><p><span lang="de">Bei zwei Einsätzen in Indien habe ich rund fünf Entwickler eingearbeitet. Seitdem begleite ich das Team auf Englisch bei technischen Fragen.</span><span lang="en">Across two trips to India I onboarded about five developers. I continue to support the team in English on technical questions.</span></p></article>
+<div class="stack">MVVM · Koin · RxJava · LiveData · Espresso · Jenkins · ASPICE</div></div></div>
+<div class="job"><div><div class="label">03/2018 – 11/2020</div><h3>W&amp;W Cycles AG</h3>Würzburg</div>
+<article><h3><span lang="de">Werkstudent Softwareentwicklung</span><span lang="en">Working student · Software development</span></h3><p><span lang="de">Für den Relaunch des Webshops habe ich die Bedienbarkeit analysiert und Funktionen in Java und WebObjects umgesetzt.</span><span lang="en">I analysed usability and developed features in Java and WebObjects for the online store relaunch.</span></p></article></div>
+<div class="job"><h3><span lang="de">Studium und Sprachen</span><span lang="en">Education and languages</span></h3><div><span lang="de">An der Universität Würzburg habe ich Mensch-Computer-Systeme mit Schwerpunkt Usability und Softwaretechnik studiert. Ich spreche sehr gut Deutsch und Englisch. Ukrainisch und Russisch sind meine Muttersprachen.</span><span lang="en">I studied Human-Computer Systems at the University of Würzburg, focusing on usability and software engineering. I speak fluent German and English and am a native speaker of Ukrainian and Russian.</span></div></div>
+</section>
+<section id="kontakt"><h2><span lang="de">Sie suchen Verstärkung für Ihr Android-Team?</span><span lang="en">Hiring for your Android team?</span></h2>
+<p><span lang="de">Ich freue mich über eine Nachricht an</span><span lang="en">Get in touch at</span> <a href="mailto:i.mak@gmx.net">i.mak@gmx.net</a>.</p><div class="actions"><a class="primary" href="mailto:i.mak@gmx.net"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg> <span lang="de">E-Mail schreiben</span><span lang="en">Email me</span></a><a href="https://www.linkedin.com/in/ignat-makarenko-164a931b7/">LinkedIn <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer>© Ignat Makarenko <a href="impressum.html"><span lang="de">Impressum</span><span lang="en">Legal notice</span></a></footer>
+</body></html>
