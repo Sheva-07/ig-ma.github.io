@@ -1,0 +1,135 @@
+*{box-sizing:border-box}
+:root{--blue:#364fea;--ink:#131d38;--line:#dce1ec;--soft:#eff3ff}
+body{margin:auto;width:min(1100px,90%);font:17px/1.58 "Segoe UI",system-ui,sans-serif;color:#46536b}
+html[lang=de] span[lang=en],html[lang=en] span[lang=de],[hidden]{display:none}
+a{color:inherit;text-underline-offset:4px}
+button,summary{cursor:pointer}
+button{color:inherit;background:none;border:none;font:inherit}
+:focus-visible{outline:3px solid #d67019;outline-offset:4px}
+header,footer,nav,.actions,.actions a,.status,.langs,.choices{display:flex;align-items:center}
+header,footer{justify-content:space-between;font-size:15px}
+header{height:83px;border-bottom:1px solid var(--line);font-weight:600;color:var(--ink)}
+.logo{font-size:30px;font-weight:850;letter-spacing:-2px}
+.logo span,.role,h2>span:not([lang]),a:hover,.label{color:var(--blue)}
+nav{gap:34px;margin:0 36px 0 auto}
+header a,.actions a{text-decoration:none}
+.langs{background:#f1f3f8;border-radius:10px;padding:3px}
+.langs button{font-size:13px;border-radius:7px;padding:6px 10px}
+.langs [aria-pressed=true]{background:white;box-shadow:0 1px 5px #14235321;color:var(--blue)}
+.hero{display:grid;grid-template-columns:1fr 32%;align-items:center;padding:clamp(52px,6vw,86px) 4% clamp(60px,7vw,98px) 2%;gap:5%}
+.status{font-size:15px;gap:10px;font-weight:550}
+.status:before{content:"";width:9px;height:9px;background:#159970;border-radius:100%;box-shadow:0 0 0 5px #e2f8ee;margin-left:4px}
+.status b{color:#8e98ae}
+h1,h2,h3,.role{line-height:1.13;margin:0;color:var(--ink);letter-spacing:-.045em}
+h1{font-size:clamp(40px,5.75vw,73px);margin:18px 0 6px;letter-spacing:-.06em}
+.role{font-size:clamp(24px,2.85vw,37px);font-weight:600;color:var(--blue)}
+.intro p,.pitch{font-size:clamp(17px,1.52vw,20px);max-width:54ch;margin:22px 0 28px}
+.actions{gap:12px}
+.actions a{padding:12px 21px;border-radius:12px;gap:10px;color:var(--ink);font-weight:600;font-size:16px;border:1px solid #ccd3e0}
+.actions .primary,.choices [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.actions a:hover,.choices button:hover{border-color:var(--blue);box-shadow:0 3px 12px #243d9726}
+.primary:hover{background:#233bce}
+.portrait{position:relative;max-width:310px;width:95%;justify-self:center}
+.portrait:before,.portrait:after{content:"";position:absolute;z-index:-1}
+.portrait:before{inset:0;background:#dfe6ff;transform:rotate(6deg);border-radius:34px}
+.portrait:after{width:37%;height:35%;right:-13%;bottom:-9%;background:radial-gradient(#6378f4 1.6px,transparent 2px) 0 0/14px 14px}
+img{display:block;width:100%;height:auto}
+.portrait img{border-radius:30px;aspect-ratio: .86;object-fit:cover}
+#listpp,#kontakt{border-radius:30px;background:var(--soft);overflow:hidden}
+.showcase{display:grid;grid-template-columns:54% 46%;background:radial-gradient(ellipse at 82% 55%,#cbd7ff,transparent 49%)}
+.copy{padding:55px 0 35px 10%;align-self:center}
+.label{font-size:13px;letter-spacing:.11em;text-transform:uppercase;font-weight:700}
+h2{font-size:clamp(32px,3.8vw,46px)}
+.copy h2{font-size:60px;margin-top:8px}
+.pitch{margin:14px 0}
+.stack{font-weight:600;font-size:15px;color:#334a88}
+.controls{margin-top:32px;padding-top:24px;border-top:1px solid #cdd7f1}
+.choices{flex-wrap:wrap;gap:6px;margin-top:14px}
+.choices button{font-weight:600;background:white;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid #dae1f6}
+.controls p{max-width:48ch;min-height:4.75em;margin:14px 0}
+.stage{display:grid;place-items:center;align-content:center;position:relative;padding:38px 0 24px;gap:13px}
+.stage svg{position:absolute;width:94%;height:92%}
+video{position:relative;width:min(256px,72%);height:auto;aspect-ratio:9/20;background:white;object-fit:contain;box-shadow:0 18px 38px #1f2e7633;border:7px solid #17213a;border-radius:34px}
+small{font-size:13px;position:relative}
+details{border-top:1px solid #d2dbf4;padding:0 5%}
+summary{padding:22px 0;font-weight:650;color:var(--ink)}
+.engineering,.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:20px 0}
+figure{margin:0 auto 20px;max-width:235px;text-align:center;font-size:15px}
+figure img{border-radius:18px;margin-bottom:12px}
+.experience{padding:86px 4% 40px}
+.experience h2{margin-bottom:38px}
+.job{display:grid;grid-template-columns:33% 1fr;gap:6%;border-top:1px solid var(--line);padding:36px 0}
+h3{font-size:22px;letter-spacing:-.025em}
+.job .label{margin-bottom:12px}
+article h3{font-size:19px}
+article p,.job p{margin:10px 0 22px}
+#kontakt{padding:5%}
+footer{padding:28px 0}
+@media(max-width:850px){
+.hero{padding-inline:0;gap:2%;grid-template-columns:1fr 30%}
+.copy{padding-left:7%}
+.engineering{display:block}
+}
+@media(max-width:720px){
+header{height:68px;font-size:14px}
+nav{gap:14px;margin-right:15px}
+.langs button{padding:7px}
+.hero{display:flex;position:relative;padding:36px 0 40px}
+.portrait{position:absolute;top:78px;right:3%;width:21%;max-width:106px}
+.portrait img,.portrait:before{border-radius:17px}
+.portrait:after{display:none}
+.status{font-size:14px}
+h1{font-size:clamp(30px,7.6vw,48px);margin:26px 0 8px}
+.role{font-size:clamp(18px,4.55vw,28px)}
+.intro p{margin:34px 0 22px}
+.actions{gap:8px}
+.actions a{font-size:15px;padding:11px 14px;gap:7px}
+.showcase,.job{display:block}
+.copy{padding:30px 6% 0}
+.copy h2{font-size:46px}
+.controls{margin-top:20px;padding-top:18px}
+.controls p{font-size:16px;min-height:0}
+.stage{padding-top:8px}
+.stage svg{max-width:470px}
+.experience{padding:54px 1% 20px}
+.job{padding:24px 0}
+.job>:first-child{margin-bottom:18px}
+#kontakt{padding:30px 6%}
+#kontakt h2{font-size:28px}
+.screens{display:block}
+details{padding:0 6%}
+}
+@media(max-width:440px){
+nav a:last-child{display:none}
+.actions a{font-size:14px;padding:11px 10px}
+#kontakt .actions{flex-wrap:wrap}
+}
+@media(max-width:360px){
+.portrait{top:89px;width:19%}
+.role{font-size:16px}
+h1{font-size:26px}
+.status{font-size:12px}
+}
+@media(min-width:520px) and (max-width:720px){
+.portrait{top:68px}
+.intro p{margin-top:46px}
+}
+@media print{
+@page{size:A4;margin:10mm}
+body{width:100%;font-size:9.5pt;line-height:1.24;color:#213049}
+header,.stage,.controls,.screens,summary,.actions,footer,#kontakt h2,.portrait:before,.portrait:after{display:none}
+.hero{padding:0 0 5mm;grid-template-columns:1fr 27mm}
+.portrait img{border-radius:3mm}
+.status,.label,.stack{font-size:9pt}
+h1{font-size:26pt;margin:5px 0}
+.role,h2,.copy h2{font-size:16pt;margin:0}
+h3,article h3{font-size:11pt}
+.intro p,.pitch,article p,.job p,#kontakt p{font-size:9.5pt;margin:3px 0 5px;max-width:none}
+.showcase{display:block;background:none} .engineering{gap:3%;margin-top:7px}
+#listpp,#kontakt{background:none;border-radius:0}
+.copy,details,.experience,#kontakt,.engineering{padding:0;border:0}
+.copy,.job,#kontakt{padding:2mm 0;border-top:1px solid #ccc}
+.job{grid-template-columns:28% 1fr;gap:3%}
+.experience h2{margin:2mm 0}
+#kontakt:after{content:"https://ig-ma.com/"}
+}
