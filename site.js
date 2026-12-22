@@ -56,7 +56,7 @@ new IntersectionObserver(([entry]) => {
   if (!visible) video.pause();
   else if (!motion.matches && !pausedByUser) play();
 }, {threshold: 0.35}).observe(video);
-const technicalDetails = document.querySelector("details");
+const technicalDetails = document.querySelector("#listpp details");
 let wasOpen;
 window.addEventListener("beforeprint", () => {
   wasOpen = technicalDetails.open;
