@@ -133,3 +133,29 @@ h3,article h3{font-size:11pt}
 .experience h2{margin:2mm 0}
 #kontakt:after{content:"https://ig-ma.com/"}
 }
+@media screen{
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.choices button{padding:10px 4px;min-height:44px}
+.explain{margin-top:22px;min-height:154px}
+.explain h3{font-size:20px;letter-spacing:-.02em}
+.controls p{margin:8px 0;min-height:0}
+.stage{gap:9px}
+.stage svg{top:0;height:88%}
+.stage video{width:min(268px,70%)}
+.pager{display:flex;align-items:center;gap:14px;position:relative;margin-top:8px}
+.pager button{border:1px solid #c8d3fa;background:white;border-radius:50%;width:44px;height:44px;font-size:23px;line-height:1;color:var(--blue)}
+.pager button:hover{background:var(--blue);color:white}
+.pager strong{font-size:14px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.tests{margin:0 0 24px;border-left:3px solid var(--blue);padding-left:16px}
+.engineering{padding-bottom:0}
+figure img{box-shadow:0 4px 20px #2c346219}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:720px){
+.explain{min-height:0}
+.stage{padding-top:12px}
+.stage video{width:min(255px,74%,27vh)}
+.choices{gap:5px}
+.choices button{font-size:clamp(12px,3.55vw,15px)}
+}
+}
+@media print{.tests{display:none}}

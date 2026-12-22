@@ -25,17 +25,29 @@ languages.forEach(b => b.onclick = () => {
 function play() {
   video.play().catch(() => { video.controls = true; });
 }
-clips.forEach(button => button.onclick = () => {
+function selectClip(button) {
   clips.forEach(b => {
     b.setAttribute("aria-pressed", b === button);
     document.getElementById(b.dataset.clip).hidden = b !== button;
   });
   video.removeAttribute("poster");
-  video.src = button.dataset.clip + ".mp4";
+  video.src = "media/" + button.dataset.clip + ".mp4";
+  const position = Array.from(clips).indexOf(button) + 1;
+  document.querySelector(".pager strong").textContent = String(position).padStart(2,"0") + " / 09";
   pausedByUser = false;
   labelVideo();
   play();
-});
+  if (matchMedia("(max-width:720px)").matches) {
+    document.querySelector(".explain").scrollIntoView({block:"start"});
+  }
+}
+clips.forEach(button => button.onclick = () => selectClip(button));
+function step(delta) {
+  const active = Array.from(clips).findIndex(b => b.getAttribute("aria-pressed") === "true");
+  selectClip(clips[(active + delta + clips.length) % clips.length]);
+}
+document.querySelector("#prev").onclick = () => step(-1);
+document.querySelector("#next").onclick = () => step(1);
 let visible = false;
 video.onpause = () => { if (visible && video.readyState >= 2) pausedByUser = true; };
 video.onplay = () => { pausedByUser = false; };
