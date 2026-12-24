@@ -58,7 +58,7 @@ const color = Object.fromEntries(tags.map(x => [x[0], x[3]]));
 const picked = new Set(); let peek = null, peekItem = null;
 tags.forEach(([id, de, en, c]) => {
   const li = document.createElement('li');
-  li.innerHTML = `<button type="button" aria-pressed="false" style="--c:${c}">${both(de, en)}<em>${items.filter(i => i[2].includes(id)).length}</em></button>`;
+  li.innerHTML = `<button type="button" aria-pressed="false" style="--c:${c}">${both(de, en)}</button>`;
   const b = li.firstChild; b.dataset.id = id;
   b.onclick = () => { picked.has(id) ? picked.delete(id) : picked.add(id); peek = null; paint(); };
   b.onpointerenter = e => { if (e.pointerType === 'mouse') { peek = id; paint(); } };

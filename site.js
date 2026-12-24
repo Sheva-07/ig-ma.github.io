@@ -26,6 +26,8 @@ function play() {
   video.play().catch(() => { video.controls = true; });
 }
 function selectClip(button) {
+  const more = button.closest("details");
+  if (more) more.open = true;
   clips.forEach(b => {
     b.setAttribute("aria-pressed", b === button);
     document.getElementById(b.dataset.clip).hidden = b !== button;
@@ -56,7 +58,7 @@ new IntersectionObserver(([entry]) => {
   if (!visible) video.pause();
   else if (!motion.matches && !pausedByUser) play();
 }, {threshold: 0.35}).observe(video);
-const technicalDetails = document.querySelector("#listpp details");
+const technicalDetails = document.querySelector("#listpp details:not(.more)");
 let wasOpen;
 window.addEventListener("beforeprint", () => {
   wasOpen = technicalDetails.open;
