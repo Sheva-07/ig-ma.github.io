@@ -36,7 +36,7 @@ chips.forEach((chip, n) => {
   chip.onmouseleave = chip.onblur = () => on(false);
 });
 if (!still) {
-  const v = Object.assign(document.createElement('video'), {src: 'media/filter.mp4', muted: true, loop: true, playsInline: true, autoplay: true, poster: 'media/board.webp'});
+  const v = Object.assign(document.createElement('video'), {src: 'media/assign.mp4', muted: true, loop: true, playsInline: true, autoplay: true, poster: 'media/board.webp'});
   v.setAttribute('aria-label', 'List++');
   phone.replaceChildren(v);
   v.play().catch(() => {});
