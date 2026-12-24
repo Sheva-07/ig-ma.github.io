@@ -46,10 +46,10 @@ if (!still) {
 const tags = [['kotlin','Kotlin','Kotlin','var(--t1)'],['java','Java','Java','var(--t2)'],['auto','Android Automotive','Android Automotive','var(--t3)'],['arch','Architektur','Architecture','var(--t4)'],['test','Tests','Testing','var(--t5)'],['ci','CI &amp; Releases','CI &amp; releases','var(--t6)'],['compose','Jetpack Compose','Jetpack Compose','var(--t7)'],['flow','Coroutines &amp; Flow','Coroutines &amp; Flow','var(--t8)'],['ux','Usability','Usability','var(--t9)'],['team','Mentoring','Mentoring','var(--t10)']];
 const items = [
   ['Digitaler Fahrzeugschlüssel','Digital car key',['kotlin','auto','arch','test','ci'],'#erfahrung'],
-  ['Sprachassistent im Auto','In-car voice assistant',['kotlin','java','auto','test','ci'],'#erfahrung'],
+  ['Sprachassistent im Auto','In-car voice assistant',['kotlin','java','auto','arch','test','ci'],'#erfahrung'],
   ['Screenshot-Prüfung','Screenshot checks',['auto','test','ci'],'#erfahrung'],
   ['Mentoring in Indien','Mentoring in India',['team'],'#erfahrung'],
-  ['List++','List++',['kotlin','compose','flow','arch','test'],'#listpp'],
+  ['List++','List++',['kotlin','compose','flow','arch','test','ux'],'#listpp'],
   ['Praktikum Webshop','Web shop internship',['java','ux'],'#erfahrung'],
   ['Studium Mensch-Computer-Systeme','Human-Computer Systems studies',['ux'],'#skills']
 ];

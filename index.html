@@ -18,9 +18,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ignat Makarenko","jobTitle":"Android Software Engineer","url":"https://ig-ma.com/","address":{"@type":"PostalAddress","addressLocality":"Würzburg","addressCountry":"DE"},"knowsAbout":["Android","Kotlin","Jetpack Compose","Android Automotive OS"]}</script>
 <link rel="preload" href="media/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=6">
-<link rel="stylesheet" href="bold.css?v=2">
+<link rel="stylesheet" href="bold.css?v=3">
 <script defer src="site.js?v=5"></script>
-<script defer src="bold.js?v=3"></script>
+<script defer src="bold.js?v=4"></script>
 </head>
 <body>
 <header><a class="logo" href="#profil" aria-label="Ignat Makarenko">IM<span>.</span></a>
@@ -33,7 +33,7 @@
 <div class="status"><span lang="de">Offen für neue Android-Stellen · Würzburg, hybrid oder remote</span><span lang="en">Open to Android roles · Würzburg, hybrid or remote</span></div>
 <div class="who"><div class="portrait"><img src="foto.jpg" alt="Ignat Makarenko" width="480" height="600"></div><h1>Ignat<br>Makarenko</h1></div>
 <div class="role">Android Software Engineer · Kotlin</div>
-<p class="lead"><span lang="de">Android-Apps entwickle ich schon seit über 8 Jahren: erst privat, seit Dezember 2020 beruflich für das Auto. Bei Alexa für einen deutschen Premium-Hersteller und beim digitalen Fahrzeugschlüssel begleite ich Funktionen von der Abstimmung mit CARIAD bis zum Release.</span><span lang="en">I have been building Android apps for over 8 years: first on my own, and professionally for cars since December 2020. On Alexa for a German premium manufacturer and on the digital car key, I take features from requirements with CARIAD through to release.</span></p>
+<p class="lead"><span lang="de">Android-Apps entwickle ich schon seit über 8 Jahren, seit Dezember 2020 beruflich fürs Auto: Alexa für einen deutschen Premium-Hersteller und den digitalen Fahrzeugschlüssel, von der Abstimmung mit CARIAD bis zum Release. Wie Menschen Technik bedienen, war Thema meines Studiums. Eine Idee von damals ist heute meine eigene App List++.</span><span lang="en">I have been building Android apps for over 8 years, professionally for cars since December 2020: Alexa for a German premium manufacturer and the digital car key, from requirements with CARIAD through to release. How people use technology was the focus of my studies. An idea from back then is now my own app, List++.</span></p>
 <div class="actions"><a class="primary" href="mailto:i.mak@gmx.net"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg> <span lang="de">E-Mail schreiben</span><span lang="en">Email me</span></a><a href="https://www.linkedin.com/in/ignat-makarenko-164a931b7/">LinkedIn <span aria-hidden="true">↗</span></a></div>
 </div>
 <div class="burst">
@@ -63,14 +63,14 @@
 <article class="card"><div class="cardhead"><h3><span lang="de">Sprachassistent im Fahrzeug</span><span lang="en">In-car voice assistant</span> <small><span lang="de">Alexa für einen deutschen Premium-Hersteller</span><span lang="en">Alexa for a German premium manufacturer</span></small></h3><div class="date"><span lang="de">Seit Dezember 2020</span><span lang="en">Since December 2020</span></div></div>
 <p><span lang="de">Alexa in den Fahrzeugen eines deutschen Premium-Herstellers, ausgeliefert in 6 Produktlinien. Anforderungen kläre ich direkt mit CARIAD, UX, Übersetzung und Technologiepartnern.</span><span lang="en">Alexa in the vehicles of a German premium manufacturer, shipped in 6 product lines. I clarify requirements directly with CARIAD, UX, localisation and technology partners.</span></p>
 <ul>
-<li><span lang="de"><b>Anmeldung per QR-Code</b> umgesetzt</span><span lang="en">Built <b>QR code sign-in</b></span></li>
-<li><span lang="de"><b>Berechtigungen für Android 12</b> angepasst (Bluetooth, Mikrofon, Kontakte), auch wenn sie nachträglich entzogen werden</span><span lang="en">Adapted <b>permissions for Android 12</b> (Bluetooth, microphone, contacts), including ones revoked later</span></li>
-<li><span lang="de">Oberflächen auf ein neues Designsystem umgestellt und das UI-SDK über mehrere Hauptversionen migriert</span><span lang="en">Moved screens to a new design system and migrated the UI SDK across several major versions</span></li>
-<li><span lang="de"><b>Tests und Testabdeckung:</b> in SonarQube messbar gemacht, Textlängenprüfung für alle Displays automatisiert</span><span lang="en"><b>Tests and coverage:</b> made coverage measurable in SonarQube and automated text-length checks across displays</span></li>
+<li><span lang="de"><b>Anmeldung per QR-Code</b> umgesetzt, auch für den Fall, dass kein Telefon oder mehrere gekoppelt sind; UI-Tests decken alle Telefon-Szenarien ab</span><span lang="en">Built <b>QR code sign-in</b>, including cases with no phone or several phones paired; UI tests cover every phone scenario</span></li>
+<li><span lang="de"><b>Berechtigungen für Android 12</b> angepasst (Bluetooth, Mikrofon, Kontakte); wird eine davon später entzogen, reagiert die Anmeldung darauf</span><span lang="en">Adapted <b>permissions for Android 12</b> (Bluetooth, microphone, contacts); sign-in responds if one is revoked later</span></li>
+<li><span lang="de">Oberflächen auf ein <b>neues Designsystem</b> umgestellt und das UI-SDK über mehrere Hauptversionen migriert, ohne Funktionen zu verlieren</span><span lang="en">Moved screens to a <b>new design system</b> and migrated the UI SDK across several major versions without losing functionality</span></li>
+<li><span lang="de"><b>Textlängenprüfung</b> für alle Displaygrößen automatisiert und die Testabdeckung in SonarQube messbar gemacht</span><span lang="en">Automated <b>text-length checks</b> for all display sizes and made test coverage measurable in SonarQube</span></li>
 <li><span lang="de"><b>Fahrsicherheit:</b> Sperransicht und begrenzte Listen während der Fahrt, Geofencing für Regionen mit Einschränkungen</span><span lang="en"><b>Driver safety:</b> lock screen and limited lists while driving, geofencing for restricted regions</span></li>
 </ul></article>
 <article class="card"><div class="cardhead"><h3><span lang="de">Mentoring in Indien</span><span lang="en">Mentoring in India</span></h3><div class="date">2026</div></div>
-<p><span lang="de">Zwei Einsätze in Bangalore: mehr als fünf Entwickler eingearbeitet und fachlich beurteilt. Seitdem unterstütze ich das Team in englischsprachigen Calls.</span><span lang="en">Two visits to Bangalore: onboarded and assessed more than five developers. I still support the team in English-language calls.</span></p></article>
+<p><span lang="de">Bei zwei Einsätzen in Bangalore (drei und fünf Wochen) habe ich mehr als fünf Entwickler eingearbeitet, fachlich betreut und beurteilt. Heute setzen sie eigenständig Features um und übernehmen Code-Reviews. Wir stimmen uns täglich auf Englisch ab.</span><span lang="en">During two stays in Bangalore (three and five weeks), I onboarded, mentored and assessed more than five developers. They now deliver features and review code independently. We talk daily in English.</span></p></article>
 <p class="how"><span lang="de"><b>Arbeitsweise:</b> MVVM mit Koin, RxJava und LiveData · Umsetzung nach Figma · Code-Reviews · Unit-, Integrations-, UI- und End-to-End-Tests · ASPICE · Open-Source-Compliance mit OSS-Scanner</span><span lang="en"><b>How I work:</b> MVVM with Koin, RxJava and LiveData · implementation from Figma · code reviews · unit, integration, UI and end-to-end tests · ASPICE · open-source compliance with an OSS scanner</span></p>
 </div></div>
 <div class="row"><div class="side"><div class="label">10/2018 – 01/2019</div><h3>W&amp;W Cycles AG</h3><p>Würzburg</p></div>
@@ -82,7 +82,7 @@
 <div class="copy">
 <div class="label"><span lang="de">Eigenes Projekt · Jetpack Compose</span><span lang="en">Personal project · Jetpack Compose</span></div>
 <h2>List<span>++</span></h2>
-<p class="pitch"><span lang="de"><b>Zwei Listen, ein Zug.</b> Links stehen Tags, rechts Einträge. Ich ziehe die Regenjacke auf „Camping“, und eine farbige Linie zeigt die Verbindung. Beide Listen scrollen unabhängig, beim Sortieren laufen die Linien mit.</span><span lang="en"><b>Two lists, one drag.</b> Tags on the left, items on the right. I drag the rain jacket onto camping and a coloured line shows the link. Both lists scroll independently, and the lines follow when you reorder.</span></p>
+<p class="pitch"><span lang="de"><b>Zwei Listen, ein Zug.</b> Links stehen Tags, rechts Einträge. Ich ziehe die Regenjacke auf „Camping“, und eine farbige Linie zeigt die Verbindung. Beide Listen scrollen unabhängig, beim Sortieren laufen die Linien mit. Die Idee entstand in meinem Studium Mensch-Computer-Systeme. Ich habe sie als App umgesetzt und entwickle sie privat weiter.</span><span lang="en"><b>Two lists, one drag.</b> Tags on the left, items on the right. I drag the rain jacket onto camping and a coloured line shows the link. Both lists scroll independently, and the lines follow when you reorder. The idea dates back to my Human-Computer Systems studies. I turned it into an app and continue to develop it in my own time.</span></p>
 <p class="why"><span lang="de">Ziehen, automatisches Scrollen und Verbindungslinien habe ich selbst in Compose gebaut:</span><span lang="en">I built the dragging, auto-scrolling and connecting lines myself in Compose:</span></p>
 <ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Material 3</li><li>Coroutines</li><li>Flow</li><li>Koin</li></ul>
 <div class="controls">
