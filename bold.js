@@ -15,20 +15,20 @@ hero.querySelector('.burst').prepend(wires);
 function drawWires() {
   const box = wires.getBoundingClientRect(), p = phone.getBoundingClientRect();
   wires.replaceChildren();
-  chips.forEach((chip, n) => {
-    const c = chip.getBoundingClientRect(), left = chip.dataset.side === 'l';
+  // Am Rechner liegen alle Begriffe unter dem Gerät, auf schmalen Bildschirmen auch darüber.
+  const above = chips.filter(c => c.getBoundingClientRect().bottom <= p.top), below = chips.filter(c => !above.includes(c));
+  [above, below].forEach(row => row.forEach((chip, k) => {
+    const c = chip.getBoundingClientRect(), up = row === above, n = chips.indexOf(chip);
     for (let s = 0; s < 3; s++) {
-      const x1 = (left ? p.left + 10 : p.right - 10) - box.left;
-      const y1 = p.top - box.top + p.height * (0.14 + (n % 3) * 0.27 + s * 0.05);
-      const x2 = (left ? c.right : c.left) - box.left;
-      const y2 = c.top - box.top + c.height / 2 + (s - 1) * 6;
-      const d = curve(x1, y1, x2, y2), color = chip.style.getPropertyValue('--c');
-      const path = el(wires, 'path', {d, pathLength: 1, 'data-n': n});
-      path.style.stroke = color;
+      const x1 = p.left - box.left + p.width * (0.1 + 0.8 * (k * 3 + s) / (row.length * 3 - 1));
+      const y1 = (up ? p.top + 1 : p.bottom - 1) - box.top;
+      const x2 = c.left - box.left + c.width / 2 + (s - 1) * 7;
+      const y2 = (up ? c.bottom : c.top) - box.top, m = (y1 + y2) / 2;
+      const path = el(wires, 'path', {d: `M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}`, pathLength: 1, 'data-n': n});
+      path.style.stroke = chip.style.getPropertyValue('--c');
       path.style.animationDelay = (n * 0.12 + s * 0.08) + 's';
-      el(wires, 'circle', {cx: x1, cy: y1, r: 3.5, 'data-n': n}).style.fill = color;
     }
-  });
+  }));
 }
 chips.forEach((chip, n) => {
   const on = v => { wires.classList.toggle('focus', v); wires.querySelectorAll(`[data-n="${n}"]`).forEach(x => x.classList.toggle('hot', v)); };
@@ -36,10 +36,10 @@ chips.forEach((chip, n) => {
   link.onmouseenter = link.onfocus = () => on(true);
   link.onmouseleave = link.onblur = () => on(false);
   // Ein Begriff springt ins Netz unten und wählt ihn dort aus.
-  if (link.dataset.tag) link.addEventListener('click', () => { picked.clear(); picked.add(link.dataset.tag); peek = null; paint(); });
+  if (link.dataset.tag) link.addEventListener('click', () => { preset = false; picked.clear(); picked.add(link.dataset.tag); peek = null; paint(); });
 });
 if (!still) {
-  const v = Object.assign(document.createElement('video'), {src: 'media/assign.mp4?v=5', muted: true, loop: true, playsInline: true, autoplay: true, poster: 'media/board.webp?v=3'});
+  const v = Object.assign(document.createElement('video'), {src: clip('assign'), muted: true, loop: true, playsInline: true, autoplay: true, poster: media + 'board.webp?v=3'});
   v.setAttribute('aria-label', 'List++');
   const hold = document.createElement('button');
   hold.type = 'button'; hold.className = 'hold';
@@ -48,15 +48,15 @@ if (!still) {
   };
   hold.onclick = () => { v.paused ? v.play().catch(() => {}) : v.pause(); };
   v.onplay = v.onpause = show;
-  phone.replaceChildren(v, hold); show();
+  phone.replaceChildren(v); phone.after(hold); show();
   v.play().catch(() => {});
 }
 
 /* 2 · Netz: Begriffe links, Stationen rechts, bedient wie List++ */
 const tags = [['kotlin','Kotlin','Kotlin','var(--t1)'],['java','Java','Java','var(--t2)'],['auto','Android Automotive','Android Automotive','var(--t3)'],['arch','Architektur','Architecture','var(--t4)'],['test','Tests','Testing','var(--t5)'],['ci','CI &amp; Releases','CI &amp; releases','var(--t6)'],['compose','Jetpack Compose','Jetpack Compose','var(--t7)'],['flow','Coroutines &amp; Flow','Coroutines &amp; Flow','var(--t8)'],['ux','Usability','Usability','var(--t9)'],['team','Mentoring','Mentoring','var(--t10)']];
 const items = [
-  ['Digitaler Fahrzeugschlüssel','Digital car key',['kotlin','auto','arch','test','ci'],'#fahrzeugschluessel'],
   ['Sprachassistent im Auto','In-car voice assistant',['kotlin','java','auto','arch','test','ci'],'#sprachassistent'],
+  ['Digitaler Fahrzeugschlüssel','Digital car key',['kotlin','auto','arch','test','ci'],'#fahrzeugschluessel'],
   ['Screenshot-Prüfung','Screenshot checks',['auto','test','ci'],'#screenshots'],
   ['Mentoring in Indien','Mentoring in India',['team'],'#mentoring'],
   ['List++','List++',['kotlin','compose','flow','arch','test','ux'],'#listpp'],
@@ -65,12 +65,13 @@ const items = [
 ];
 const net = document.querySelector('.net'), svg = net.querySelector('svg'), tagList = net.querySelector('.tags'), itemList = net.querySelector('.items');
 const color = Object.fromEntries(tags.map(x => [x[0], x[3]]));
-const picked = new Set(); let peek = null, peekItem = null;
+// Kotlin ist beim Öffnen schon gewählt. Der erste Tipp auf einen anderen Begriff ersetzt es, danach wird kombiniert.
+const picked = new Set(['kotlin']); let preset = true, peek = null, peekItem = null;
 tags.forEach(([id, de, en, c]) => {
   const li = document.createElement('li');
   li.innerHTML = `<button type="button" aria-pressed="false" style="--c:${c}">${both(de, en)}</button>`;
   const b = li.firstChild; b.dataset.id = id;
-  b.onclick = () => { picked.has(id) ? picked.delete(id) : picked.add(id); peek = null; paint(); };
+  b.onclick = () => { if (preset && id !== 'kotlin') picked.clear(); preset = false; picked.has(id) ? picked.delete(id) : picked.add(id); peek = null; paint(); };
   b.onpointerenter = e => { if (e.pointerType === 'mouse') { peek = id; paint(); } };
   b.onpointerleave = () => { peek = null; paint(); };
   tagList.append(li);
@@ -115,7 +116,10 @@ function drawNet() {
 
 /* 3 · Faden, der beim Scrollen mitwächst */
 const thread = document.querySelector('.thread');
-const scrolled = () => thread.style.setProperty('--p', Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+const scrolled = () => {
+  thread.style.setProperty('--p', Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+  thread.classList.toggle('start', scrollY < 8);
+};
 addEventListener('scroll', scrolled, {passive: true});
 
 const redraw = () => { drawWires(); drawNet(); scrolled(); };

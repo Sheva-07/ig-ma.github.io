@@ -2,6 +2,7 @@ const root = document.documentElement;
 const video = document.querySelector("video");
 const languages = document.querySelectorAll(".langs button");
 const clips = document.querySelectorAll("[data-clip]");
+const steps = document.querySelector(".steps");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 let pausedByUser = false;
 
@@ -11,9 +12,13 @@ function labelVideo() {
 }
 const description = document.querySelector('meta[name=description]');
 const heads = {
-  de: [document.title, description.content],
+  [root.lang]: [document.title, description.content],
   en: ["Ignat Makarenko · Android Engineer (Kotlin, Java) · Würzburg", "Android engineer with over 8 years of Android, 6 of them professional in automotive: Alexa for a German premium manufacturer and the digital car key. Own Compose app List++ with video demos."]
 };
+// Die deutsche Seite liegt unter /, die englische unter /en/ (erzeugt von build-en.js). Beide nutzen diese Datei.
+const home = root.lang;
+const media = new URL("media/", document.currentScript.src).href;
+const clip = name => media + name + ".mp4?v=5";
 function language(lang) {
   root.lang = lang;
   [document.title, description.content] = heads[lang];
@@ -22,12 +27,20 @@ function language(lang) {
 }
 let saved;
 try { saved = localStorage.lang; } catch {}
-// ig-ma.com/?lang=en ist der Link für englischsprachige Kontakte.
+// ig-ma.com/?lang=en steht schon in verschickten Unterlagen und bleibt gültig.
 const asked = new URLSearchParams(location.search).get("lang");
-language([asked, saved].find(l => l === "en" || l === "de") || (navigator.language.startsWith("de") ? "de" : "en"));
+// Suchmaschinen sollen unter / immer die deutsche Seite sehen, die englische finden sie unter /en/.
+const machine = /bot|crawl|spider/i.test(navigator.userAgent);
+language(home === "en" ? "en" : [asked, machine ? "de" : saved].find(l => l === "en" || l === "de") || (navigator.language.startsWith("de") ? "de" : "en"));
 languages.forEach(b => b.onclick = () => {
-  language(b.lang);
   try { localStorage.lang = b.lang; } catch {}
+  if (b.lang === home) {
+    history.replaceState(null, "", location.pathname + location.hash);
+    return language(b.lang);
+  }
+  // Auf der anderen Seite geht es beim selben Abschnitt weiter.
+  const here = [...document.querySelectorAll("section[id]")].filter(e => e.getBoundingClientRect().top < innerHeight / 2).pop();
+  location.href = (home === "en" ? "../" : "en/") + (here && here.id !== "profil" ? "#" + here.id : "");
 });
 
 function play() {
@@ -41,16 +54,23 @@ function selectClip(button) {
     document.getElementById(b.dataset.clip).hidden = b !== button;
   });
   video.removeAttribute("poster");
-  video.src = "media/" + button.dataset.clip + ".mp4?v=5";
+  video.src = clip(button.dataset.clip);
+  steps.classList.toggle("off", button.dataset.clip !== "assign");
   const position = Array.from(clips).indexOf(button) + 1;
   document.querySelector(".pager strong").textContent = String(position).padStart(2,"0") + " / " + clips.length;
   pausedByUser = false;
   labelVideo();
   play();
-  if (matchMedia("(max-width:720px)").matches) {
-    document.querySelector(".explain").scrollIntoView({block:"start"});
+  if (matchMedia("(max-width:850px)").matches) {
+    document.querySelector(".stage").scrollIntoView({block:"start"});
   }
 }
+// Unter dem ersten Video leuchtet der Schritt auf, der gerade läuft.
+const starts = [0.5, 1.7, 3.9];
+video.ontimeupdate = () => {
+  const now = starts.filter(t => video.currentTime >= t).length - 1;
+  [...steps.children].forEach((li, n) => li.classList.toggle("on", n === now));
+};
 clips.forEach(button => button.onclick = () => selectClip(button));
 function step(delta) {
   const active = Array.from(clips).findIndex(b => b.getAttribute("aria-pressed") === "true");
