@@ -41,9 +41,9 @@ function selectClip(button) {
     document.getElementById(b.dataset.clip).hidden = b !== button;
   });
   video.removeAttribute("poster");
-  video.src = "media/" + button.dataset.clip + ".mp4?v=3";
+  video.src = "media/" + button.dataset.clip + ".mp4?v=4";
   const position = Array.from(clips).indexOf(button) + 1;
-  document.querySelector(".pager strong").textContent = String(position).padStart(2,"0") + " / 09";
+  document.querySelector(".pager strong").textContent = String(position).padStart(2,"0") + " / " + clips.length;
   pausedByUser = false;
   labelVideo();
   play();
