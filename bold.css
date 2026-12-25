@@ -15,10 +15,12 @@ header .logo span,header a:hover{color:var(--hi)}
 .who .portrait{width:clamp(96px,9vw,130px);flex:none;margin:0;padding:3px;border-radius:30px;background:var(--hi)}
 .who .portrait img{border-radius:27px;aspect-ratio:1;object-position:center 30%}
 .hero h1{font-size:clamp(38px,4.6vw,64px);line-height:.96;letter-spacing:-.06em;margin:0}
-.hero .role{margin-top:18px}
+.hero .role{margin-top:18px;font-size:clamp(18px,2.1vw,27px)}
 .hero .role{color:var(--hi)}
 .hero .lead{max-width:44ch}
-.hero .actions a{color:var(--fg);border-color:var(--bd2);border-radius:40px}
+.hero .actions{gap:10px}
+.hero .actions a{color:var(--fg);border-color:var(--bd2);border-radius:40px;padding-inline:19px;white-space:nowrap}
+@media(max-width:400px){.hero .actions a{padding-inline:14px}}
 .hero .actions .primary{background:var(--hi);color:var(--on-hi);border-color:transparent}
 .hero .actions a:hover{border-color:var(--hi);color:var(--hi)}
 .hero .actions .primary:hover{background:var(--fg);color:var(--night)}
@@ -29,18 +31,25 @@ header .logo span,header a:hover{color:var(--hi)}
 .wires circle{transition:opacity .2s}
 .wires.focus path,.wires.focus circle{opacity:.12}
 .wires.focus path.hot,.wires.focus circle.hot{opacity:1;stroke-width:4}
-.phone{position:relative;z-index:1;width:clamp(150px,19vw,250px);border:6px solid #050f1a;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 30px 60px #10233a33}
+.phone{position:relative;z-index:1;padding-top:10px;width:clamp(150px,19vw,250px);border:6px solid #050f1a;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 30px 60px #10233a33}
 .phone img,.phone video{display:block;width:100%;height:auto;aspect-ratio:9/20;object-fit:cover}
+/* Die Rahmen der großen Demo gelten hier nicht, sonst schneidet der zweite Rahmen die Uhrzeit ab. */
+.phone video{border:0;border-radius:0;box-shadow:none}
+/* Ohne Statusleiste, die Rundung würde sie anschneiden. */
+.phone img,.phone video{aspect-ratio:630/1345;object-position:bottom}
+.phone .hold{position:absolute;left:8%;bottom:14%;width:36px;height:36px;border-radius:50%;background:#10233acc;color:#fff;display:grid;place-items:center;padding:0}
+.phone .hold svg{width:16px;height:16px;fill:currentColor}
 .burst ul{list-style:none;display:flex;flex-direction:column;justify-content:space-between;height:74%;position:relative;z-index:1}
 .chips-l{align-items:flex-start}.chips-r{align-items:flex-end}
-.burst li{font-weight:800;font-size:clamp(11px,1.15vw,15px);color:var(--fg);border:2px solid var(--c);background:var(--chipbg);border-radius:40px;padding:6px 14px;cursor:default;white-space:nowrap}
-.burst li:hover,.burst li:focus-visible{background:var(--c);color:var(--chipbg)}
+.burst li a{display:block;font-weight:800;font-size:clamp(11px,1.15vw,15px);color:var(--fg);border:2px solid var(--c);background:var(--chipbg);border-radius:40px;padding:6px 14px;text-decoration:none;white-space:nowrap}
+.burst li a:hover,.burst li a:focus-visible{background:var(--c);color:var(--chipbg)}
 
 .hero .facts{border:0;border-top:1px solid var(--bd);border-radius:0;margin-top:46px;grid-column:1/-1}
 .hero .facts li{border-color:var(--bd);color:var(--tx2);padding-block:26px}
 .hero .facts strong{color:var(--fg);font-size:clamp(38px,4.6vw,62px)}
 
 .block>h2,#skills>h2{font-size:clamp(38px,6vw,76px);letter-spacing:-.055em;line-height:1}
+#netz{margin-bottom:44px}
 .hint{max-width:60ch;margin:0 0 30px}
 .net{display:grid;grid-template-columns:minmax(0,30%) 1fr minmax(0,34%);align-items:stretch}
 .net ul{list-style:none;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
@@ -90,8 +99,9 @@ header .logo span,header a:hover{color:var(--hi)}
 .hero{display:flex;flex-direction:column;align-items:stretch;padding-top:26px}
 .who .portrait{order:0;width:104px}
 .hero h1{font-size:60px}
+.hero .role{font-size:21px}
 .burst{margin-top:40px}
-.burst li{padding:4px 8px;border-width:1.5px}
+.burst li a{padding:4px 8px;border-width:1.5px}
 .phone{width:clamp(140px,40vw,230px)}
 .net{grid-template-columns:minmax(0,43%) 1fr minmax(0,43%)}
 .net button,.net .items a{font-size:12px;padding:6px 7px;hyphens:auto;overflow-wrap:anywhere}
@@ -106,7 +116,7 @@ header .logo span,header a:hover{color:var(--hi)}
 .who .portrait{width:84px;flex:none;margin:0;border-radius:22px}
 .who .portrait img{border-radius:19px}
 .hero h1{font-size:clamp(34px,11vw,52px);margin:0}
-.hero .role{margin-top:14px}
+.hero .role{margin-top:14px;font-size:min(21px,4.8vw);white-space:nowrap}
 .hero .lead{margin:12px 0 20px}
 .burst{margin-top:24px}
 }
