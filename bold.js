@@ -32,13 +32,23 @@ function drawWires() {
 }
 chips.forEach((chip, n) => {
   const on = v => { wires.classList.toggle('focus', v); wires.querySelectorAll(`[data-n="${n}"]`).forEach(x => x.classList.toggle('hot', v)); };
-  chip.onmouseenter = chip.onfocus = () => on(true);
-  chip.onmouseleave = chip.onblur = () => on(false);
+  const link = chip.firstElementChild;
+  link.onmouseenter = link.onfocus = () => on(true);
+  link.onmouseleave = link.onblur = () => on(false);
+  // Ein Begriff springt ins Netz unten und wählt ihn dort aus.
+  link.addEventListener('click', () => { picked.clear(); picked.add(link.dataset.tag); peek = null; paint(); });
 });
 if (!still) {
-  const v = Object.assign(document.createElement('video'), {src: 'media/assign.mp4', muted: true, loop: true, playsInline: true, autoplay: true, poster: 'media/board.webp'});
+  const v = Object.assign(document.createElement('video'), {src: 'media/assign.mp4?v=2', muted: true, loop: true, playsInline: true, autoplay: true, poster: 'media/board.webp?v=2'});
   v.setAttribute('aria-label', 'List++');
-  phone.replaceChildren(v);
+  const hold = document.createElement('button');
+  hold.type = 'button'; hold.className = 'hold';
+  const show = () => {
+    hold.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${v.paused ? 'M4 2l10 6-10 6z' : 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z'}"/></svg><span class="sr">${v.paused ? both('Video abspielen', 'Play video') : both('Video anhalten', 'Pause video')}</span>`;
+  };
+  hold.onclick = () => { v.paused ? v.play().catch(() => {}) : v.pause(); };
+  v.onplay = v.onpause = show;
+  phone.replaceChildren(v, hold); show();
   v.play().catch(() => {});
 }
 
@@ -51,7 +61,7 @@ const items = [
   ['Mentoring in Indien','Mentoring in India',['team'],'#erfahrung'],
   ['List++','List++',['kotlin','compose','flow','arch','test','ux'],'#listpp'],
   ['Praktikum Webshop','Web shop internship',['java','ux'],'#erfahrung'],
-  ['Studium Mensch-Computer-Systeme','Human-Computer Systems studies',['ux'],'#skills']
+  ['Studium Mensch-Computer-Systeme','Human-Computer Systems studies',['ux'],'#studium']
 ];
 const net = document.querySelector('.net'), svg = net.querySelector('svg'), tagList = net.querySelector('.tags'), itemList = net.querySelector('.items');
 const color = Object.fromEntries(tags.map(x => [x[0], x[3]]));

@@ -9,14 +9,22 @@ function labelVideo() {
   const active = document.querySelector('[data-clip][aria-pressed=true]');
   video.setAttribute("aria-label", "List++ · " + active.innerText);
 }
+const description = document.querySelector('meta[name=description]');
+const heads = {
+  de: [document.title, description.content],
+  en: ["Ignat Makarenko · Android Engineer (Kotlin, Java) · Würzburg", "Android engineer with over 8 years of Android, 6 of them professional in automotive: Alexa for a German premium manufacturer and the digital car key. Own Compose app List++ with video demos."]
+};
 function language(lang) {
   root.lang = lang;
+  [document.title, description.content] = heads[lang];
   languages.forEach(b => b.setAttribute("aria-pressed", b.lang === lang));
   labelVideo();
 }
 let saved;
 try { saved = localStorage.lang; } catch {}
-language(saved === "en" || saved === "de" ? saved : navigator.language.startsWith("de") ? "de" : "en");
+// ig-ma.com/?lang=en ist der Link für englischsprachige Kontakte.
+const asked = new URLSearchParams(location.search).get("lang");
+language([asked, saved].find(l => l === "en" || l === "de") || (navigator.language.startsWith("de") ? "de" : "en"));
 languages.forEach(b => b.onclick = () => {
   language(b.lang);
   try { localStorage.lang = b.lang; } catch {}
@@ -33,7 +41,7 @@ function selectClip(button) {
     document.getElementById(b.dataset.clip).hidden = b !== button;
   });
   video.removeAttribute("poster");
-  video.src = "media/" + button.dataset.clip + ".mp4";
+  video.src = "media/" + button.dataset.clip + ".mp4?v=2";
   const position = Array.from(clips).indexOf(button) + 1;
   document.querySelector(".pager strong").textContent = String(position).padStart(2,"0") + " / 09";
   pausedByUser = false;
