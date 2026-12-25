@@ -71,6 +71,19 @@ header .logo span,header a:hover{color:var(--hi)}
 .card:before{content:"";position:absolute;left:-34px;top:30px;width:26px;height:3px;background:var(--t1)}
 .card:nth-of-type(2):before{background:var(--t2)}.card:nth-of-type(3):before{background:var(--t5)}
 
+/* Skizze zur Screenshot-Prüfung */
+.card .shots{width:auto;max-width:none;margin:22px 0 4px;text-align:center}
+.shots>b{display:inline-block;font-size:14px;border:2px solid #9fb2c5;border-radius:40px;padding:3px 14px}
+.shots svg{display:block;width:100%;height:auto;overflow:visible}
+.shots path[d^="M360"]{fill:none;stroke:#9fb2c5;stroke-width:2;vector-effect:non-scaling-stroke}
+.shots path.hot,.shots .found{stroke:#c2571a;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.shots .found{fill:none}
+.shots figcaption{margin-top:12px;font-size:14px;line-height:1.5;text-align:left}
+.shots i{font-style:normal;font-weight:800;color:#b04c12}
+/* Ziele der Sprünge aus dem Netz */
+#erfahrung [id]{scroll-margin-top:18px}
+@media(prefers-reduced-motion:no-preference){#erfahrung :target{animation:arrive 2.4s ease-out}@keyframes arrive{0%,35%{background:#dbe8f4}}}
+
 #listpp{margin-inline:calc(var(--side)*-1);padding-inline:var(--side);border:0;border-radius:0;background:var(--night);color:var(--tx)}
 #listpp h2,#listpp h3,#listpp b,#listpp strong,#listpp summary,#listpp .tech,#listpp .pager strong{color:var(--fg)}
 #listpp h2{font-size:clamp(80px,13vw,170px);line-height:1}
@@ -120,4 +133,4 @@ header .logo span,header a:hover{color:var(--hi)}
 .hero .lead{margin:12px 0 20px}
 .burst{margin-top:24px}
 }
-@media print{.burst,#netz,.thread{display:none}.hero{background:none;color:inherit;margin:0;padding:0}.hero h1,.hero .status{color:#000}}
+@media print{.burst,#netz,.thread,.card .shots{display:none}.hero{background:none;color:inherit;margin:0;padding:0}.hero h1,.hero .status{color:#000}}

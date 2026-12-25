@@ -58,7 +58,6 @@ h1{font-size:clamp(40px,6vw,70px);margin:20px 0 6px;letter-spacing:-.055em}
 .card ul{padding-left:18px;margin-top:12px}
 .card li{margin:7px 0}
 .card li::marker{color:var(--accent)}
-.how{font-size:15px;margin:18px 4px 0}
 
 #listpp{margin-top:66px;border:1px solid var(--line);border-radius:28px;background:var(--soft);overflow:hidden}
 .showcase{display:grid;grid-template-columns:minmax(0,1fr) 40%}
@@ -155,12 +154,12 @@ h1{font-size:24pt;margin:4px 0}.role,h2,#listpp h2{font-size:14pt;margin:0}h3{fo
 .lead,.pitch{font-size:9.5pt;margin:4px 0}
 .block{padding:4mm 0 0}.block>h2,#skills>h2{margin:0 0 2mm}
 .row{display:grid;grid-template-columns:26% 1fr;gap:3%;padding:2mm 0}
-.card{border:0;padding:0;margin:0 0 2.5mm;break-inside:avoid}.card p,.card ul,.how{margin:1px 0}.card li{margin:0}
+.card{border:0;padding:0;margin:0 0 2.5mm;break-inside:avoid}.card p,.card ul{margin:1px 0}.card li{margin:0}
 .side .jobrole{margin-top:4px}
 #listpp{margin-top:3mm;border:0;background:none;border-radius:0}.showcase{display:block}.copy{padding:0}
 .chips li{padding:0 6px}
 dl div{display:grid;grid-template-columns:32mm 1fr;gap:3mm;padding:0 0 1mm}
 #skills .row,#kontakt{break-inside:avoid}
-#skills{break-inside:avoid}.side p,.side .jobrole,.how,.why{font-size:9pt}
+#skills{break-inside:avoid}.side p,.side .jobrole,.why{font-size:9pt}
 #kontakt{margin-top:3mm;padding:0;border:0;background:none}#kontakt:after{content:"https://ig-ma.com/"}
 }

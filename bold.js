@@ -36,7 +36,7 @@ chips.forEach((chip, n) => {
   link.onmouseenter = link.onfocus = () => on(true);
   link.onmouseleave = link.onblur = () => on(false);
   // Ein Begriff springt ins Netz unten und wählt ihn dort aus.
-  link.addEventListener('click', () => { picked.clear(); picked.add(link.dataset.tag); peek = null; paint(); });
+  if (link.dataset.tag) link.addEventListener('click', () => { picked.clear(); picked.add(link.dataset.tag); peek = null; paint(); });
 });
 if (!still) {
   const v = Object.assign(document.createElement('video'), {src: 'media/assign.mp4?v=5', muted: true, loop: true, playsInline: true, autoplay: true, poster: 'media/board.webp?v=3'});
@@ -55,12 +55,12 @@ if (!still) {
 /* 2 · Netz: Begriffe links, Stationen rechts, bedient wie List++ */
 const tags = [['kotlin','Kotlin','Kotlin','var(--t1)'],['java','Java','Java','var(--t2)'],['auto','Android Automotive','Android Automotive','var(--t3)'],['arch','Architektur','Architecture','var(--t4)'],['test','Tests','Testing','var(--t5)'],['ci','CI &amp; Releases','CI &amp; releases','var(--t6)'],['compose','Jetpack Compose','Jetpack Compose','var(--t7)'],['flow','Coroutines &amp; Flow','Coroutines &amp; Flow','var(--t8)'],['ux','Usability','Usability','var(--t9)'],['team','Mentoring','Mentoring','var(--t10)']];
 const items = [
-  ['Digitaler Fahrzeugschlüssel','Digital car key',['kotlin','auto','arch','test','ci'],'#erfahrung'],
-  ['Sprachassistent im Auto','In-car voice assistant',['kotlin','java','auto','arch','test','ci'],'#erfahrung'],
-  ['Screenshot-Prüfung','Screenshot checks',['auto','test','ci'],'#erfahrung'],
-  ['Mentoring in Indien','Mentoring in India',['team'],'#erfahrung'],
+  ['Digitaler Fahrzeugschlüssel','Digital car key',['kotlin','auto','arch','test','ci'],'#fahrzeugschluessel'],
+  ['Sprachassistent im Auto','In-car voice assistant',['kotlin','java','auto','arch','test','ci'],'#sprachassistent'],
+  ['Screenshot-Prüfung','Screenshot checks',['auto','test','ci'],'#screenshots'],
+  ['Mentoring in Indien','Mentoring in India',['team'],'#mentoring'],
   ['List++','List++',['kotlin','compose','flow','arch','test','ux'],'#listpp'],
-  ['Praktikum Webshop','Web shop internship',['java','ux'],'#erfahrung'],
+  ['Praktikum Webshop','Web shop internship',['java','ux'],'#praktikum'],
   ['Studium Mensch-Computer-Systeme','Human-Computer Systems studies',['ux'],'#studium']
 ];
 const net = document.querySelector('.net'), svg = net.querySelector('svg'), tagList = net.querySelector('.tags'), itemList = net.querySelector('.items');
