@@ -18,7 +18,7 @@ const heads = {
 // Die deutsche Seite liegt unter /, die englische unter /en/ (erzeugt von build-en.js). Beide nutzen diese Datei.
 const home = root.lang;
 const media = new URL("media/", document.currentScript.src).href;
-const clip = name => media + name + ".mp4?v=6";
+const clip = name => media + name + ".mp4?v=7";
 function language(lang) {
   root.lang = lang;
   [document.title, description.content] = heads[lang];
