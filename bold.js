@@ -49,7 +49,7 @@ chips.forEach((chip, n) => {
   if (link.dataset.tag) link.addEventListener('click', () => { preset = false; picked.clear(); picked.add(link.dataset.tag); peek = null; paint(); });
 });
 if (!still) {
-  const v = Object.assign(document.createElement('video'), {src: clip('assign'), muted: true, loop: true, playsInline: true, autoplay: true, poster: media + 'board.webp?v=4'});
+  const v = Object.assign(document.createElement('video'), {src: clip('assign'), muted: true, loop: true, playsInline: true, autoplay: true, poster: media + 'board.webp?v=5'});
   v.setAttribute('aria-label', 'List++');
   phone.replaceChildren(v);
   phone.after(holdButton(v, () => { v.paused ? v.play().catch(() => {}) : v.pause(); }));
