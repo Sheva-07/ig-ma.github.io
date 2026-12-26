@@ -1,6 +1,6 @@
 /* Große Schrift, die Linien der App als Leitmotiv */
 /* Farben: hell und klar */
-:root{--night:#f3f5f8;--glow:#e1ebf5;--fg:#10233a;--tx:#43566c;--tx2:#586b80;--hi:#155580;--on-hi:#fff;--bd:#10233a1f;--bd2:#10233a47;--chipbg:#fff;
+:root{--night:#f3f5f8;--fg:#10233a;--tx:#43566c;--tx2:#586b80;--hi:#155580;--on-hi:#fff;--bd:#10233a1f;--bd2:#10233a47;--chipbg:#fff;
 --k1:#155580;--k2:#b4623a;--k3:#56733c;--k4:#1f7a72;--k5:#8e4a72;--k6:#96701c;
 --t1:#155580;--t2:#b4623a;--t3:#8e4a72;--t4:#6b7440;--t5:#1f7a72;--t6:#96701c;--t7:#2b4c7e;--t8:#4c7a3d;--t9:#a8483a;--t10:#6e5a92}
 html{overflow-x:clip}
@@ -9,8 +9,10 @@ header{margin-inline:calc(var(--side)*-1);padding-inline:var(--side);background:
 header .logo span,header a:hover{color:var(--hi)}
 .langs{border-color:var(--bd2)}.langs [aria-pressed=true]{background:var(--fg);color:var(--night)}
 
-.hero{margin-inline:calc(var(--side)*-1);padding:40px var(--side) 0;display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);column-gap:24px;background:radial-gradient(circle at 76% 40%,var(--glow) 0,transparent 46%),var(--night);color:var(--tx)}
+.hero{margin-inline:calc(var(--side)*-1);padding:40px var(--side) 0;display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);column-gap:24px;background:var(--night);color:var(--tx)}
 .hero h1,.hero .status{color:var(--fg)}
+.status em{font-style:normal}
+.status em:before{content:"· "}
 .who{display:flex;align-items:center;gap:20px;margin-top:24px}
 .who .portrait{width:clamp(96px,9vw,130px);flex:none;margin:0;padding:3px;border-radius:30px;background:var(--hi)}
 .who .portrait img{border-radius:27px;aspect-ratio:1;object-position:center 30%}
@@ -19,7 +21,7 @@ header .logo span,header a:hover{color:var(--hi)}
 .hero .role{color:var(--hi)}
 .hero .lead{max-width:44ch}
 .hero .actions{gap:10px}
-.hero .actions a{color:var(--fg);border-color:var(--bd2);border-radius:40px;padding-inline:19px;white-space:nowrap}
+.hero .actions a{color:var(--fg);border-color:var(--bd2);padding-inline:19px;white-space:nowrap}
 @media(max-width:400px){.hero .actions a{padding-inline:14px}}
 .hero .actions .primary{background:var(--hi);color:var(--on-hi);border-color:transparent}
 .hero .actions a:hover{border-color:var(--hi);color:var(--hi)}
@@ -28,9 +30,9 @@ header .logo span,header a:hover{color:var(--hi)}
 /* Nur der obere Teil der App, dafür in lesbarer Größe. Die Begriffe hängen darunter. */
 .burst{position:relative;display:grid;grid-template-columns:auto auto;justify-content:center;gap:56px 7px;align-self:center;width:100%}
 .device{position:relative;grid-column:1/-1;grid-row:1;justify-self:center;width:min(430px,88%);z-index:1}
-.phone{position:relative;aspect-ratio:430/404;border:7px solid #050f1a;border-bottom:0;border-radius:44px 44px 0 0;overflow:hidden;background:#fff;box-shadow:0 30px 60px #10233a33}
-/* Die Rahmen der großen Demo gelten hier nicht. Die Statusleiste bleibt weg, die Rundung würde sie anschneiden. */
-.phone img,.phone video{display:block;width:100%;height:100%;object-fit:cover;object-position:0 7%;border:0;border-radius:0;box-shadow:none}
+.phone{position:relative;aspect-ratio:430/404;border:7px solid #050f1a;border-bottom:0;border-radius:44px 44px 0 0;overflow:hidden;background:#fff}
+/* Die Statusleiste bleibt weg, die Rundung würde sie anschneiden. */
+.phone img,.phone video{display:block;width:100%;height:100%;object-fit:cover;object-position:0 7%}
 .phone:after{content:"";position:absolute;inset:auto 0 0;height:34px;background:linear-gradient(#fff0,#fff)}
 .hold{position:absolute;left:calc(100% + 14px);bottom:4px;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd2);background:#fff;color:var(--fg);display:grid;place-items:center;padding:0}
 .hold:hover{border-color:var(--hi);color:var(--hi)}
@@ -43,10 +45,6 @@ header .logo span,header a:hover{color:var(--hi)}
 .wires path{fill:none;stroke-width:2.2;stroke-dasharray:1;opacity:.95;transition:opacity .2s,stroke-width .2s}
 .wires.focus path{opacity:.12}
 .wires.focus path.hot{opacity:1;stroke-width:4}
-.hero .facts{border:0;border-top:1px solid var(--bd);border-radius:0;margin-top:46px;grid-column:1/-1}
-.hero .facts li{border-color:var(--bd);color:var(--tx2);padding-block:26px}
-.hero .facts strong{color:var(--fg);font-size:clamp(38px,4.6vw,62px)}
-.hero .facts small{font-size:.42em;letter-spacing:-.01em}
 
 .block>h2,#skills>h2{font-size:clamp(38px,6vw,76px);letter-spacing:-.055em;line-height:1}
 #netz{margin-bottom:44px}
@@ -54,23 +52,33 @@ header .logo span,header a:hover{color:var(--hi)}
 .net{display:grid;grid-template-columns:minmax(0,30%) 1fr minmax(0,34%);align-items:stretch}
 .net ul{list-style:none;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .net svg{width:100%;height:100%;overflow:visible}
-.net button,.net .items a{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;font-weight:800;font-size:15px;line-height:1.25;color:var(--ink);text-align:left;text-decoration:none;background:#fff;transition:opacity .2s,background .2s}
+.net button,.net .items a{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;font-weight:800;font-size:15px;line-height:1.25;color:var(--ink);text-align:left;text-decoration:none;background:#fff;transition:color .2s,background .2s}
 .net button{border-left:8px solid var(--c)}
 .net button em{font-style:normal;color:var(--muted);font-size:13px}
 .net button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.net button[aria-pressed=true] em{color:#fff}
 .net button.lit{border-color:var(--c)}
 .net .items li{flex:1;display:flex}.net .items a{font-size:17px}
 .net .items li.lit a{border-color:var(--night);box-shadow:0 8px 22px #0b21382b}
-.net .dim{opacity:.3}
+/* Was gerade nicht gemeint ist, tritt zurück und bleibt lesbar. */
+.net button.dim,.net .items li.dim a{color:#5a6d81;border-color:#e2e9f0;background:#fbfcfe}
+.net button.dim{border-left-color:color-mix(in srgb,var(--c) 42%,#fff)}
 .net path{fill:none;stroke-width:2;opacity:.55;transition:opacity .2s,stroke-width .2s}
 .net path.hot{opacity:1;stroke-width:4}
-.net path.dim{opacity:.07}
+.net path.dim{opacity:.22}
 
-.card{position:relative;border-left:8px solid var(--t1)}
-.card:nth-of-type(2){border-left-color:var(--t2)}.card:nth-of-type(3){border-left-color:var(--t5)}
+/* Berufserfahrung: Die Firma bleibt beim Scrollen stehen, drei Linien führen zu ihren Projekten. */
 .cardhead{column-gap:8px}
-.card:before{content:"";position:absolute;left:-34px;top:30px;width:26px;height:3px;background:var(--t1)}
-.card:nth-of-type(2):before{background:var(--t2)}.card:nth-of-type(3):before{background:var(--t5)}
+.cardhead .date{flex-basis:100%;order:2;margin-top:-2px}
+.lines{display:none}
+@media screen and (min-width:721px){
+#erfahrung .row{position:relative;grid-template-columns:25% 1fr;gap:9%}
+#erfahrung .row:first-of-type .side{position:sticky;top:40px;align-self:start}
+.lines{display:block;position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.lines path{fill:none;stroke:var(--c);stroke-width:3}
+.lines circle{fill:var(--c)}
+}
+@media screen and (min-width:721px) and (max-width:850px){#erfahrung .row:first-of-type .side{top:90px}}
+.rest{display:none}
 
 /* Skizze zur Screenshot-Prüfung */
 .card .shots{width:auto;max-width:none;margin:22px 0 4px;text-align:center}
@@ -87,17 +95,47 @@ header .logo span,header a:hover{color:var(--hi)}
 
 #listpp{margin-inline:calc(var(--side)*-1);padding-inline:var(--side);border:0;border-radius:0;background:var(--night);color:var(--tx)}
 #listpp h2,#listpp h3,#listpp b,#listpp strong,#listpp summary,#listpp .tech,#listpp .pager strong{color:var(--fg)}
-#listpp h2{font-size:clamp(80px,13vw,170px);line-height:1}
+#listpp h2{font-size:clamp(80px,13vw,170px);line-height:1;margin-left:-.076em}
 #listpp h2 span,#listpp .label,#listpp a:hover,#listpp summary:hover{color:var(--hi)}
 #listpp .copy{padding-left:0}
 #listpp .chips li{background:transparent;color:var(--fg);border-color:var(--bd2)}
 #listpp .controls{border-color:var(--bd)}
 #listpp .choices button{background:transparent;color:var(--fg);border-color:var(--bd2)}
 #listpp .choices [aria-pressed=true]{background:var(--hi);color:var(--on-hi);border-color:transparent}
+#listpp .choices button:not([aria-pressed=true]):hover,#listpp .pager button:hover{border-color:var(--hi);color:var(--hi)}
+/* Rundgang: fünf Schritte in einer Reihe, im gewählten wächst ein Balken mit dem Video. */
+.choices.main{grid-template-columns:repeat(5,1fr)}
+#listpp .choices.main button{position:relative;overflow:hidden;min-height:56px;padding:8px 4px 12px;background:#fff;line-height:1.2}
+#listpp .choices.main [aria-pressed=true]{color:var(--hi);border-color:var(--hi)}
+.choices.main [aria-pressed=true]:after{content:"";position:absolute;left:0;bottom:0;height:5px;width:var(--q,0);background:var(--hi);transition:width .25s linear}
+.tour{font-size:14px;margin:10px 0 0;min-height:24px}
+.tour .again{display:none;padding:0;color:var(--hi);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.tour.off .runs{display:none}.tour.off .again{display:inline}
+.shell .hold{left:calc(100% + 12px);right:auto;bottom:10px}
 #listpp .explain .tech{border-color:var(--hi)}
 #listpp .pager button{background:transparent;color:var(--fg);border-color:var(--bd2)}
 #listpp details{background:transparent;border-color:var(--bd);padding:0}
 #listpp figure img{border-color:var(--bd)}
+
+/* Skizze zur eigenen Lösung */
+.how{margin:10px 0 56px;padding:34px 0 0;border-top:1px solid var(--bd)}
+#listpp .how>h3{font-size:30px;letter-spacing:-.035em;margin:0 0 6px}
+.how>p{margin:0 0 26px}
+.how ol{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.how svg{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--bd);border-radius:18px}
+.how h4{font-size:18px;margin:16px 0 4px;color:var(--fg);letter-spacing:-.02em}
+.how li p{margin:0;font-size:16px;line-height:1.5}
+
+/* Bilder der App groß auf der Seite */
+.big{border:0;padding:0;background:none;max-width:none;max-height:none;text-align:center;cursor:zoom-out}
+.big::backdrop{background:#10233ad9}
+.big img{width:auto;height:min(84svh,1200px);max-width:92vw;object-fit:contain;border-radius:22px;background:#fff}
+.big button{margin-top:12px;min-height:44px;padding:8px 22px;border-radius:40px;background:#fff;color:var(--fg);font-weight:800}
+
+/* Erster Sprung mit der Tastatur: am Menü vorbei zum Inhalt */
+.skip{position:absolute;left:16px;top:-80px;z-index:20;background:var(--hi);color:#fff;font-weight:800;padding:12px 18px;border-radius:0 0 14px 14px}
+.skip:focus{top:0}
+main:focus{outline:none}
 
 /* Schritte unter dem ersten Video */
 .steps{list-style:none;display:flex;gap:6px;margin:0;padding:0;counter-reset:step}
@@ -117,6 +155,7 @@ header .logo span,header a:hover{color:var(--hi)}
 .wires path{animation:draw .9s ease-out backwards}
 @keyframes draw{from{stroke-dashoffset:1}}
 }
+@media(prefers-reduced-motion:reduce){.tour .runs{display:none}}
 @media(max-width:1180px){.thread{display:none}}
 @media(max-width:1100px){
 .burst{grid-template-columns:100%;gap:44px 0}
@@ -124,7 +163,10 @@ header .logo span,header a:hover{color:var(--hi)}
 .device{grid-row:2}
 .burst .chips-r{grid-row:3}
 .hold{left:auto;right:14px;bottom:14px}
+.facts{grid-template-columns:1fr 1fr}
+.facts li{padding-block:18px}
 }
+@media(min-width:851px) and (max-width:1000px){#listpp .choices.main button{font-size:13px;letter-spacing:-.03em;padding-inline:1px}}
 @media(max-width:850px){
 .hero{display:flex;flex-direction:column;align-items:stretch;padding-top:26px}
 .who .portrait{order:0;width:104px}
@@ -138,8 +180,19 @@ header .logo span,header a:hover{color:var(--hi)}
 .net button,.net .items a{font-size:12px;padding:6px 7px;hyphens:auto;overflow-wrap:anywhere}
 .net .items a{font-size:13px}
 .net button{border-left-width:5px}
-.card:before{display:none}
 #listpp .copy{padding-inline:0}
+.shell .hold{left:calc(100% + 5px)}
+.status{display:block;font-size:14px;line-height:1.45}
+.status em{display:block;font-weight:600;color:var(--tx)}
+.status em:before{content:none}
+}
+/* Tablet: Das Gerät steht neben dem Text wie am Rechner. */
+@media(min-width:721px) and (max-width:850px){
+.hero{display:grid;padding-top:40px}
+.who .portrait{width:92px}
+.hero h1{font-size:40px}
+.hero .role{font-size:19px;white-space:nowrap}
+.burst{margin-top:0}
 }
 @media(max-width:720px){
 .hero{padding-top:18px}
@@ -149,22 +202,46 @@ header .logo span,header a:hover{color:var(--hi)}
 .hero h1{font-size:clamp(34px,11vw,52px);margin:0}
 .hero .role{margin-top:14px;font-size:min(21px,4.8vw);white-space:nowrap}
 .hero .lead{margin:12px 0 20px}
+.hero .actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+.hero .actions a{justify-content:center}
+.hero .actions .primary{grid-column:1/-1}
 .burst{margin-top:24px}
+.facts{column-gap:18px}
+.facts li{padding:14px 0;font-size:14px}
+.facts strong{font-size:21px}
+.cardhead small{display:block;margin:3px 0 0}
+.choices.main{grid-template-columns:repeat(3,1fr)}
+/* Skizze platzsparend: Zeichnung links, Text rechts */
+.how{margin-bottom:34px;padding-top:26px}
+#listpp .how>h3{font-size:26px}
+.how>p{margin-bottom:18px}
+.how ol{display:block}
+.how li{display:grid;grid-template-columns:42% 1fr;column-gap:14px;grid-template-rows:auto 1fr;margin-bottom:18px}
+.how svg{grid-row:1/3;border-radius:12px;align-self:start}
+.how h4{margin:0 0 3px;font-size:16px;line-height:1.25}
+.how li p{font-size:14.5px;line-height:1.4}
 }
+/* Am Handy zuerst zwei Stichpunkte je Projekt, die übrigen auf Wunsch. Gedruckt werden immer alle. */
+@media screen and (max-width:720px){
+.card ul:not(.all) li:nth-child(n+3){display:none}
+.rest{display:inline-block;margin:12px 0 0;padding:9px 16px;min-height:44px;border:1px solid #c5d0dc;border-radius:40px;font-weight:750;font-size:15px;color:var(--ink)}
+}
+@media(max-width:340px){header nav{margin-right:2px;font-size:12px}}
 /* Schmale Bildschirme: Menü bleibt oben, das Video steht direkt unter der Überschrift. */
 @media screen and (max-width:850px){
 html{scroll-padding-top:60px}
 header{position:sticky;top:0;z-index:9;height:60px;box-shadow:0 1px 0 var(--bd)}
 nav{gap:0;margin-right:6px}
 nav a{display:flex;align-items:center;min-height:44px;padding:0 5px}
-.langs button{min-width:36px;min-height:36px}
+.langs button{position:relative;min-width:36px;min-height:36px}
+/* Sichtbar bleibt der Kreis, die Fläche zum Antippen ist 44 Pixel hoch. */
+.langs button:after{content:"";position:absolute;inset:-4px 0}
 .showcase{display:flex;flex-direction:column}
 .copy,.controls{display:contents}
 .copy>*,.controls>*{order:3}
 .copy>.label,.copy>h2{order:0}
 .copy>.label{margin-top:32px}
 .stage{order:1;padding:16px 0 8px}
-.stage video{width:min(270px,76%)}
 .explain{order:2;margin-top:12px}
 .controls>.label{margin-top:26px;padding-top:22px;border-top:1px solid var(--bd)}
 .copy>.pitch{order:4;margin-top:30px;padding-top:24px;border-top:1px solid var(--bd)}
