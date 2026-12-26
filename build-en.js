@@ -18,6 +18,9 @@ swap('<meta property="og:url" content="https://ig-ma.com/">', '<meta property="o
 between('<meta property="og:description" content="', '"', "Over 8 years of Android, 6 of them professional. Alexa for a German premium manufacturer, a digital car key for 6 brands and my own Compose app List++.");
 swap('<button lang="de" aria-pressed="true"', '<button lang="de" aria-pressed="false"');
 swap('<button lang="en" aria-pressed="false"', '<button lang="en" aria-pressed="true"');
+swap('content="Ignat Makarenko · Android-Entwickler">', 'content="Ignat Makarenko · Android Software Engineer">');
+swap('"jobTitle":"Android-Entwickler"', '"jobTitle":"Android Software Engineer"');
+swap("media/og.png?v=3", "media/og-en.png");
 // Nur noch englischer Text
 page = page.replace(/<span lang="de">((?!<span)[\s\S])*?<\/span>/g, "");
 if (page.includes('<span lang="de">')) throw new Error("Deutscher Text ist übrig");

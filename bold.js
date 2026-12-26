@@ -4,6 +4,16 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (parent, tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
 const curve = (x1, y1, x2, y2) => { const m = (x1 + x2) / 2; return `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`; };
 const both = (de, en) => `<span lang="de">${de}</span><span lang="en">${en}</span>`;
+/** Runder Knopf, der ein Video anhält und fortsetzt. */
+function holdButton(v, toggle) {
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'hold'; button.onclick = toggle;
+  const show = () => {
+    button.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${v.paused ? 'M4 2l10 6-10 6z' : 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z'}"/></svg><span class="sr">${v.paused ? both('Video abspielen', 'Play video') : both('Video anhalten', 'Pause video')}</span>`;
+  };
+  v.addEventListener('play', show); v.addEventListener('pause', show); show();
+  return button;
+}
 
 /* 1 · Linien, die aus der App herauskommen */
 const hero = document.querySelector('.hero');
@@ -39,16 +49,10 @@ chips.forEach((chip, n) => {
   if (link.dataset.tag) link.addEventListener('click', () => { preset = false; picked.clear(); picked.add(link.dataset.tag); peek = null; paint(); });
 });
 if (!still) {
-  const v = Object.assign(document.createElement('video'), {src: clip('assign'), muted: true, loop: true, playsInline: true, autoplay: true, poster: media + 'board.webp?v=3'});
+  const v = Object.assign(document.createElement('video'), {src: clip('assign'), muted: true, loop: true, playsInline: true, autoplay: true, poster: media + 'board.webp?v=4'});
   v.setAttribute('aria-label', 'List++');
-  const hold = document.createElement('button');
-  hold.type = 'button'; hold.className = 'hold';
-  const show = () => {
-    hold.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${v.paused ? 'M4 2l10 6-10 6z' : 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z'}"/></svg><span class="sr">${v.paused ? both('Video abspielen', 'Play video') : both('Video anhalten', 'Pause video')}</span>`;
-  };
-  hold.onclick = () => { v.paused ? v.play().catch(() => {}) : v.pause(); };
-  v.onplay = v.onpause = show;
-  phone.replaceChildren(v); phone.after(hold); show();
+  phone.replaceChildren(v);
+  phone.after(holdButton(v, () => { v.paused ? v.play().catch(() => {}) : v.pause(); }));
   v.play().catch(() => {});
 }
 
@@ -114,11 +118,60 @@ function drawNet() {
   paint();
 }
 
-/* 3 · Faden, der beim Scrollen mitwächst */
+/* 3 · Berufserfahrung: drei Linien von der Firma zu ihren Projekten, die beim Scrollen mitlaufen */
+const job = document.querySelector('#erfahrung .row'), firm = job.querySelector('.side'), projects = [...job.querySelectorAll('.card')];
+const field = el(job, 'svg', {class: 'lines', 'aria-hidden': 'true'});
+const lines = projects.map((card, n) => {
+  const g = el(field, 'g', {style: `--c:var(${['--t1', '--t2', '--t5'][n]})`});
+  return [card, el(g, 'path', {}), el(g, 'circle', {r: 4}), el(g, 'circle', {r: 5})];
+});
+function drawLines() {
+  const box = job.getBoundingClientRect(), name = firm.querySelector('h3').getBoundingClientRect(), x1 = firm.getBoundingClientRect().right - box.left + 6;
+  lines.forEach(([card, path, from, to], n) => {
+    const title = card.querySelector('h3').getBoundingClientRect(), x2 = card.getBoundingClientRect().left - box.left;
+    const y1 = name.top - box.top + name.height / 2 + (n - 1) * 9, y2 = title.top - box.top + title.height / 2;
+    path.setAttribute('d', curve(x1, y1, x2, y2));
+    from.setAttribute('cx', x1); from.setAttribute('cy', y1); to.setAttribute('cx', x2); to.setAttribute('cy', y2);
+  });
+}
+// Am Handy stehen zuerst zwei Stichpunkte je Projekt, der Rest kommt auf Wunsch.
+projects.forEach(card => {
+  const list = card.querySelector('ul'), rest = list ? list.children.length - 2 : 0;
+  if (rest < 1) return;
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'rest';
+  const label = () => {
+    const open = list.classList.contains('all');
+    button.setAttribute('aria-expanded', open);
+    button.innerHTML = open ? both('Weniger zeigen −', 'Show less −') : both(rest + (rest > 1 ? ' weitere Punkte +' : ' weiterer Punkt +'), rest + ' more +');
+  };
+  button.onclick = () => { list.classList.toggle('all'); label(); };
+  list.after(button); label();
+});
+
+/* 4 · List++: eigener Pausenknopf neben dem Gerät, Bilder groß auf der Seite */
+const toggle = () => { video.paused ? play() : video.pause(); };
+video.controls = false; // Nur ohne JavaScript bleibt die Leiste des Browsers.
+video.onclick = toggle;
+video.after(holdButton(video, toggle));
+const big = document.createElement('dialog');
+big.className = 'big';
+big.innerHTML = `<img alt=""><button type="button">${both('Schließen', 'Close')}</button>`;
+big.onclick = () => big.close();
+document.body.append(big);
+document.querySelectorAll('.screens a').forEach(a => a.onclick = e => {
+  e.preventDefault();
+  const picture = big.querySelector('img');
+  picture.src = a.href; picture.alt = a.querySelector(`span[lang=${root.lang}]`).textContent;
+  big.showModal();
+});
+
+/* 5 · Faden, der beim Scrollen mitwächst */
 const thread = document.querySelector('.thread');
 const scrolled = () => {
   thread.style.setProperty('--p', Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
   thread.classList.toggle('start', scrollY < 8);
+  drawLines();
 };
 addEventListener('scroll', scrolled, {passive: true});
 

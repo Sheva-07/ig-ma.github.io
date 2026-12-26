@@ -18,7 +18,7 @@ const heads = {
 // Die deutsche Seite liegt unter /, die englische unter /en/ (erzeugt von build-en.js). Beide nutzen diese Datei.
 const home = root.lang;
 const media = new URL("media/", document.currentScript.src).href;
-const clip = name => media + name + ".mp4?v=5";
+const clip = name => media + name + ".mp4?v=6";
 function language(lang) {
   root.lang = lang;
   [document.title, description.content] = heads[lang];
@@ -46,7 +46,21 @@ languages.forEach(b => b.onclick = () => {
 function play() {
   video.play().catch(() => { video.controls = true; });
 }
-function selectClip(button) {
+// Rundgang: Die fünf wichtigsten Demos laufen nacheinander, bis jemand selbst eine wählt.
+const main = [...document.querySelectorAll(".choices.main [data-clip]")];
+let tour = true;
+function setTour(on) {
+  tour = on;
+  video.loop = !on;
+  // Von selbst wechselnde Texte liest ein Vorlesegerät nicht vor, selbst gewählte schon.
+  document.querySelector(".explain").setAttribute("aria-live", on ? "off" : "polite");
+  document.querySelector(".tour").classList.toggle("off", !on);
+}
+const nextStep = () => main[(main.findIndex(b => b.getAttribute("aria-pressed") === "true") + 1) % main.length];
+video.onended = () => { if (tour) selectClip(nextStep(), true); };
+document.querySelector(".again").onclick = () => { selectClip(nextStep(), true); setTour(true); };
+function selectClip(button, auto) {
+  if (!auto) setTour(false);
   const more = button.closest("details");
   if (more) more.open = true;
   clips.forEach(b => {
@@ -61,13 +75,15 @@ function selectClip(button) {
   pausedByUser = false;
   labelVideo();
   play();
-  if (matchMedia("(max-width:850px)").matches) {
+  if (!auto && matchMedia("(max-width:850px)").matches) {
     document.querySelector(".stage").scrollIntoView({block:"start"});
   }
 }
 // Unter dem ersten Video leuchtet der Schritt auf, der gerade läuft.
-const starts = [0.5, 1.7, 3.9];
+const starts = [0.9, 2.25, 5.0];
 video.ontimeupdate = () => {
+  const active = main.find(b => b.getAttribute("aria-pressed") === "true");
+  if (active) active.style.setProperty("--q", video.currentTime / (video.duration || 1) * 100 + "%");
   const now = starts.filter(t => video.currentTime >= t).length - 1;
   [...steps.children].forEach((li, n) => li.classList.toggle("on", n === now));
 };
