@@ -20,7 +20,7 @@ swap('<button lang="de" aria-pressed="true"', '<button lang="de" aria-pressed="f
 swap('<button lang="en" aria-pressed="false"', '<button lang="en" aria-pressed="true"');
 swap('content="Ignat Makarenko · Android-Entwickler">', 'content="Ignat Makarenko · Android Software Engineer">');
 swap('"jobTitle":"Android-Entwickler"', '"jobTitle":"Android Software Engineer"');
-swap("media/og.png?v=4", "media/og-en.png?v=2");
+swap("media/og.png?v=5", "media/og-en.png?v=3");
 // Nur noch englischer Text
 page = page.replace(/<span lang="de">((?!<span)[\s\S])*?<\/span>/g, "");
 if (page.includes('<span lang="de">')) throw new Error("Deutscher Text ist übrig");
