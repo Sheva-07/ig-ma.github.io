@@ -90,16 +90,16 @@
 <div class="copy">
 <div class="label"><span lang="en">Personal project · Jetpack Compose</span></div>
 <h2>List<span>++</span></h2>
-<p class="pitch"><span lang="en"><b>Two lists, one drag.</b> Tags on the left, items on the right. I drag the jacket onto camping and a coloured line shows the link. Both lists scroll independently, and the lines follow when you reorder. The idea dates back to my Human-Computer Systems studies. I turned it into an app and continue to develop it in my own time.</span></p>
+<p class="pitch"><span lang="en"><b>Two lists, one drag.</b> Tags on the left, items on the right. I drag an item onto a tag, and a coloured line shows that the two belong together. Both lists scroll independently, and the lines follow. The idea dates back to my Human-Computer Systems studies. I turned it into an app and continue to develop it in my own time.</span></p>
 <p class="why"><span lang="en">The interaction idea and the app are mine. Built with:</span></p>
 <ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>Material 3</li><li>Coroutines</li><li>Flow</li><li>Koin</li></ul>
 <div class="controls">
 <div class="label"><span lang="en">A tour in five steps</span></div>
 <div class="choices main"><button data-clip="assign" aria-pressed="true"><span lang="en">Assign</span></button>
-<button data-clip="swipe" aria-pressed="false"><span lang="en">Swipe</span></button>
 <button data-clip="edge" aria-pressed="false"><span lang="en">Scroll</span></button>
 <button data-clip="tap" aria-pressed="false"><span lang="en">Tap a tag</span></button>
-<button data-clip="pages" aria-pressed="false"><span lang="en">Browse</span></button></div>
+<button data-clip="pages" aria-pressed="false"><span lang="en">Browse</span></button>
+<button data-clip="swipe" aria-pressed="false"><span lang="en">Swipe</span></button></div>
 <p class="tour"><span class="runs"><span lang="en">Runs on its own. Pick a step to stay on it.</span></span><button type="button" class="again"><span lang="en">Continue the tour</span></button></p>
 <details class="more"><summary><span lang="en">More demos</span></summary>
 <div class="choices"><button data-clip="filter" aria-pressed="false"><span lang="en">Highlight</span></button>
@@ -108,7 +108,7 @@
 <button data-clip="create" aria-pressed="false"><span lang="en">Create</span></button>
 <button data-clip="calendar" aria-pressed="false"><span lang="en">Agenda</span></button>
 <button data-clip="backup" aria-pressed="false"><span lang="en">Back up</span></button></div></details>
-<div class="explain" aria-live="off"><div id="assign"><h3><span lang="en">One jacket, several trips</span></h3><p><span lang="en">I drag the jacket onto camping. A line previews the target. Its existing lines follow the drag: the jacket keeps its tags and remains a single item.</span></p><p class="tech"><span lang="en">Drag-and-drop between two independently scrolling columns</span></p></div>
+<div class="explain" aria-live="off"><div id="assign"><h3><span lang="en">Dragging connects both lists</span></h3><p><span lang="en">I drag an item from the right onto a tag on the left. A line previews the target. The item’s existing lines follow the drag, because it keeps its other tags.</span></p><p class="tech"><span lang="en">Drag-and-drop between two independently scrolling columns</span></p></div>
 <div id="filter" hidden><h3><span lang="en">What is the backpack for?</span></h3><p><span lang="en">Holding camping fades every other row and highlights its five items. Holding the backpack (“Rucksack”) shows its three tags instead.</span></p><p class="tech"><span lang="en">Custom gestures: tap to filter, hold to highlight</span></p></div>
 <div id="create" hidden><h3><span lang="en">A compass for both lists</span></h3><p><span lang="en">New items inherit the active filters as tags. I can remove individual tags before saving.</span></p><p class="tech"><span lang="en">Filter state pre-fills the new item</span></p></div>
 <div id="sort" hidden><h3><span lang="en">Move the power bank up</span></h3><p><span lang="en">I hold the power bank and drag it up the list. Rows make room and the lines follow. Tapping undo (“Rückgängig”) restores the previous order.</span></p><p class="tech"><span lang="en">Built without a ready-made Compose component; lines follow the drag</span></p></div>
