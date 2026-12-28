@@ -102,10 +102,15 @@ new IntersectionObserver(([entry]) => {
   if (!visible) video.pause();
   else if (!motion.matches && !pausedByUser) play();
 }, {threshold: 0.35}).observe(video);
+// Am Handy sind die langen Skill-Listen zugeklappt, die Grafik darüber zeigt die wichtigsten Begriffe.
+const skillLists = document.querySelector("#alle");
+const narrow = matchMedia("screen and (max-width:720px)");
+skillLists.open = !narrow.matches;
+narrow.onchange = () => { if (!narrow.matches) skillLists.open = true; };
 const technicalDetails = document.querySelector("#listpp details:not(.more)");
 let wasOpen;
 window.addEventListener("beforeprint", () => {
-  wasOpen = technicalDetails.open;
-  technicalDetails.open = true;
+  wasOpen = [technicalDetails.open, skillLists.open];
+  technicalDetails.open = skillLists.open = true;
 });
-window.addEventListener("afterprint", () => { technicalDetails.open = wasOpen; });
+window.addEventListener("afterprint", () => { [technicalDetails.open, skillLists.open] = wasOpen; });

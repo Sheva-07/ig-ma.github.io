@@ -226,6 +226,12 @@ main:focus{outline:none}
 .card ul:not(.all) li:nth-child(n+3){display:none}
 .rest{display:inline-block;margin:12px 0 0;padding:9px 16px;min-height:44px;border:1px solid #c5d0dc;border-radius:40px;font-weight:750;font-size:15px;color:var(--ink)}
 }
+/* Am Handy stecken die langen Skill-Listen hinter einer Zeile. Sonst und im Druck sind sie immer offen. */
+#alle summary{display:none}
+@media screen and (max-width:720px){
+#alle{border-top:1px solid var(--line)}
+#alle summary{display:flex;padding:18px 0}
+}
 @media(max-width:340px){header nav{margin-right:2px;font-size:12px}}
 /* Schmale Bildschirme: Menü bleibt oben, das Video steht direkt unter der Überschrift. */
 @media screen and (max-width:850px){
