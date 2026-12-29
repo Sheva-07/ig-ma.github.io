@@ -99,6 +99,9 @@ header .logo span,header a:hover{color:var(--hi)}
 #listpp h2 span,#listpp .label,#listpp a:hover,#listpp summary:hover{color:var(--hi)}
 #listpp .copy{padding-left:0}
 #listpp .chips li{background:transparent;color:var(--fg);border-color:var(--bd2)}
+#listpp .code{margin-top:22px}
+#listpp .code a{color:var(--fg);border-color:var(--bd2)}
+#listpp .code a:hover{border-color:var(--hi);color:var(--hi)}
 #listpp .controls{border-color:var(--bd)}
 #listpp .choices button{background:transparent;color:var(--fg);border-color:var(--bd2)}
 #listpp .choices [aria-pressed=true]{background:var(--hi);color:var(--on-hi);border-color:transparent}
@@ -251,7 +254,8 @@ nav a{display:flex;align-items:center;min-height:44px;padding:0 5px}
 .explain{order:2;margin-top:12px}
 .controls>.label{margin-top:26px;padding-top:22px;border-top:1px solid var(--bd)}
 .copy>.pitch{order:4;margin-top:30px;padding-top:24px;border-top:1px solid var(--bd)}
-.copy>.why,.copy>.chips{order:5}
+.copy>.why,.copy>.chips,.copy>.code{order:5}
+#listpp .copy>.code{margin:-8px 0 28px}
 .copy>.chips{margin-bottom:34px}
 }
 @media print{.steps{display:none}.burst,#netz,.thread,.card .shots{display:none}.hero{background:none;color:inherit;margin:0;padding:0}.hero h1,.hero .status{color:#000}}
