@@ -13,7 +13,7 @@ function labelVideo() {
 const description = document.querySelector('meta[name=description]');
 const heads = {
   [root.lang]: [document.title, description.content],
-  en: ["Ignat Makarenko · Android Engineer (Kotlin, Java) · Würzburg", "Android engineer with over 8 years of Android, 6 of them professional in automotive: Alexa for a German premium manufacturer and the digital car key. Own Compose app List++ with video demos."]
+  en: ["Ignat Makarenko · Android Developer (Kotlin, Java) · Würzburg", "Android developer with over 8 years of Android, 6 of them professional in automotive: Alexa for a German premium manufacturer and the digital car key. Own Compose app List++ with video demos."]
 };
 // Die deutsche Seite liegt unter /, die englische unter /en/ (erzeugt von build-en.js). Beide nutzen diese Datei.
 const home = root.lang;

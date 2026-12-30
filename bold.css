@@ -129,6 +129,23 @@ header .logo span,header a:hover{color:var(--hi)}
 .how h4{font-size:18px;margin:16px 0 4px;color:var(--fg);letter-spacing:-.02em}
 .how li p{margin:0;font-size:16px;line-height:1.5}
 
+/* Screenshot-Tests: alle Referenzbilder in einem Bild. Am Handy lässt es sich zur Seite wischen. */
+.checks{border:0;padding-top:0}
+.checks>p{max-width:75ch}
+.proof{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 44px;margin-top:24px}
+.checks ul{list-style:none;display:flex;gap:44px}
+.how.checks li{display:block;margin:0;font-size:15px;line-height:1.45;color:var(--tx2)}
+.checks strong{display:block;font-size:30px;line-height:1.2;letter-spacing:-.03em}
+#listpp .checks .code{margin:0}
+@media(max-width:720px){
+.wall{overflow-x:auto;margin-right:calc(var(--side)*-1)}
+.wall img{width:780px}
+.checks ul{gap:18px;width:100%;justify-content:space-between}
+.how.checks li{font-size:14px;max-width:14ch}
+.how.checks li:nth-child(2){flex:none}
+.proof .code,.proof .code a{width:100%;justify-content:center}
+}
+
 /* Bilder der App groß auf der Seite */
 .big{border:0;padding:0;background:none;max-width:none;max-height:none;text-align:center;cursor:zoom-out}
 .big::backdrop{background:#10233ad9}

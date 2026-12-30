@@ -11,16 +11,16 @@ const between = (start, end, to) => {
   page = page.slice(0, a) + to + page.slice(b);
 };
 swap('<html lang="de">', '<html lang="en">');
-between("<title>", "</title>", "Ignat Makarenko · Android Engineer (Kotlin, Java) · Würzburg");
-between('<meta name="description" content="', '"', "Android engineer with over 8 years of Android, 6 of them professional in automotive: Alexa for a German premium manufacturer and the digital car key. Own Compose app List++ with video demos.");
+between("<title>", "</title>", "Ignat Makarenko · Android Developer (Kotlin, Java) · Würzburg");
+between('<meta name="description" content="', '"', "Android developer with over 8 years of Android, 6 of them professional in automotive: Alexa for a German premium manufacturer and the digital car key. Own Compose app List++ with video demos.");
 swap('<link rel="canonical" href="https://ig-ma.com/">', '<link rel="canonical" href="https://ig-ma.com/en/">');
 swap('<meta property="og:url" content="https://ig-ma.com/">', '<meta property="og:url" content="https://ig-ma.com/en/">\n<meta property="og:locale" content="en_GB">');
 between('<meta property="og:description" content="', '"', "Over 8 years of Android, 6 of them professional. Alexa for a German premium manufacturer, a digital car key for 6 brands and my own Compose app List++.");
 swap('<button lang="de" aria-pressed="true"', '<button lang="de" aria-pressed="false"');
 swap('<button lang="en" aria-pressed="false"', '<button lang="en" aria-pressed="true"');
-swap('content="Ignat Makarenko · Android-Entwickler">', 'content="Ignat Makarenko · Android Software Engineer">');
-swap('"jobTitle":"Android-Entwickler"', '"jobTitle":"Android Software Engineer"');
-swap("media/og.png?v=5", "media/og-en.png?v=3");
+swap('content="Ignat Makarenko · Android-Entwickler">', 'content="Ignat Makarenko · Android Developer">');
+swap('"jobTitle":"Android-Entwickler"', '"jobTitle":"Android Developer"');
+swap("media/og.png?v=5", "media/og-en.png?v=4");
 // Nur noch englischer Text
 page = page.replace(/<span lang="de">((?!<span)[\s\S])*?<\/span>/g, "");
 if (page.includes('<span lang="de">')) throw new Error("Deutscher Text ist übrig");
